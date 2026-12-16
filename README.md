@@ -3,7 +3,7 @@
 Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS, JS yok.
 
 - **Yayın:** GitHub Pages (bu depo, `main` dalı, kök dizin)
-- **Tasarım dili:** `../DESIGN.md` — krem/siyah, Geist Sans + Geist Mono, numaralı bloklar
+- **Tasarım dili:** `DESIGN.md` — krem/siyah, Geist Sans + Geist Mono, numaralı bloklar
 - **Referans:** contentarchitecture.dev'in editoryal ritmi; içerik ve iddialar bize ait
 - **Bağımlılık:** yok (harici font: Geist, Google Fonts CDN). Çerez yok, izleme yok, analitik yok.
 - **Diller:** TR birincil; EN özet tek blok (`lang="en"`), JS'siz
