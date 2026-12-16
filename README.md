@@ -47,4 +47,4 @@ curl -sS -o /dev/null -w '%{http_code}' https://huseyin-karaoglu.github.io/
 
 - Bu sayfa bir CV değil, kanıt sicilidir. Ölçmediğim sayıyı yazmam; CV beyanı olan değer “CV” etiketi taşır.
 - “%100 uptime” iddiası yoktur; fiber uzunluğu, sözleşme tutarı ve müşteriye özel metrik yayımlanmaz.
-- CV PDF'i telefon numarası içerir; herkese açık indirilebilir olduğu bilinerek yayınlandı. Tam sürüm talep üzerine paylaşılır.
+- CV PDF'i telefon numarası içermez (public sürüm); tam sürüm talep üzerine paylaşılır.
