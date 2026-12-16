@@ -1,0 +1,88 @@
+.subhero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.subhero h1 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  font-weight: 500;
+  max-width: 24ch;
+}
+.subhero h1 em { font-style: normal; color: var(--muted); }
+.subhero__lead { max-width: 66ch; color: var(--muted); }
+.subhero__meta { margin-top: 1.4rem; color: var(--muted); }
+
+.sector-app {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: 2rem 4rem;
+  border-top: 1px solid var(--line);
+}
+.sector-rail { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 120px); overflow: auto; }
+.sector-rail__list { display: grid; margin-top: .7rem; }
+.sector-rail button {
+  text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line);
+  padding: .55rem 0; font: inherit; font-size: .88rem; color: var(--muted); cursor: pointer;
+}
+.sector-rail button[aria-pressed="true"] { color: var(--black); font-weight: 500; }
+.sector-rail button:hover { color: var(--black); }
+
+.agent { min-height: 520px; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.agent__head h2 {
+  margin: .4rem 0 1.2rem; font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.1; font-weight: 500; letter-spacing: -.03em;
+}
+.agent__intro { margin: 0 0 1.2rem; color: var(--muted); max-width: 60ch; }
+.agent__controls {
+  display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end;
+  padding: 1rem 0 1.4rem; border-top: 1px solid var(--line);
+}
+.agent__controls label { display: grid; gap: .3rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.agent__controls select {
+  font: inherit; font-size: .9rem; padding: .45rem .5rem;
+  border: 1px solid var(--line); background: var(--cream); color: var(--black);
+}
+.agent__output { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.queue { display: grid; gap: 0; }
+.queue__item { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.queue__item h3 { margin: 0 0 .25rem; font-size: 1.05rem; font-weight: 500; }
+.queue__item p { margin: 0 0 .6rem; color: var(--muted); font-size: .92rem; }
+.queue__item .btn { justify-self: start; }
+
+.brief { max-width: 78ch; }
+.brief h3 { margin: 1.4rem 0 .5rem; font-size: 1rem; font-weight: 500; }
+.brief p { margin: 0 0 .7rem; color: var(--muted); }
+.brief ol { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--muted); }
+.brief li { margin-bottom: .45rem; }
+.brief li strong { color: var(--black); font-weight: 500; }
+.brief__meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.brief__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+
+.sector-list { border-top: 1px solid var(--line); }
+.sector-list__row {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: start;
+}
+.sector-list__row h3 { margin: 0 0 .2rem; font-size: 1.02rem; font-weight: 500; }
+.sector-list__row p { margin: 0; color: var(--muted); font-size: .9rem; }
+.sector-list__row a { font-family: var(--mono); font-size: .72rem; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .sector-app { grid-template-columns: 1fr; gap: 1.5rem; }
+  .sector-rail { position: static; max-height: none; }
+  .sector-rail__list { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .sector-list__row { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .sector-list__row a { grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .sector-rail__list { grid-template-columns: 1fr; }
+  .agent__controls { display: grid; grid-template-columns: 1fr; }
+  .agent__controls .btn { width: 100%; }
+}
+@media print {
+  .bar, .subhero, .sector-rail, .agent__controls, .sector-list, .foot, .brief__actions { display: none; }
+  .sector-app { display: block; padding: 0; border: 0; }
+  .agent { border: 0; min-height: 0; }
+  .brief { max-width: none; }
+  .brief p, .brief li { color: #000; }
+}

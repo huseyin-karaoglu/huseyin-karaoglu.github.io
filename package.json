@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "test:ui": "node tests/browser_check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

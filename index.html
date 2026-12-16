@@ -38,6 +38,16 @@
       <a href="#kanit">004 / Kanıt</a>
       <a href="#vitrin">006 / Vitrin</a>
       <a href="#iletisim">008 / İletişim</a>
+      <div class="nav__item nav__item--menu">
+        <button class="nav__toggle" id="sector-toggle" type="button"
+                aria-expanded="false" aria-controls="sector-menu">Sektörler <span aria-hidden="true">▾</span></button>
+        <div class="sector-menu" id="sector-menu" hidden>
+          <div class="sector-menu__head"><span class="mono">16 SEKTÖR</span><a href="sektorler.html">Tümü →</a></div>
+          <ul class="sector-menu__list" id="sector-menu-list"></ul>
+          <noscript><a href="sektorler.html">Sektörler sayfası</a></noscript>
+        </div>
+      </div>
+      <noscript><a href="sektorler.html">Sektörler</a></noscript>
     </nav>
   </div>
 </header>
@@ -470,6 +480,7 @@ OK: 50/50</pre>
     <span>Son güncelleme 2026-12-16 · çerez yok, izleme yok</span>
   </div>
 </footer>
+<script src="assets/sektor-menu.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>

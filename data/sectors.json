@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "veri-merkezi",
+    "name": "Veri merkezi ve kritik tesis",
+    "group": "Altyapı",
+    "pattern": "anomaly",
+    "line": "Soğutma arızasını sıcaklık yükselmeden yakala.",
+    "project": {
+      "title": "Soğutma arıza erken uyarı",
+      "problem": "BMS alarmları eşik tabanlı; arıza görünür olduğunda sıcaklık çoktan yükselmiş oluyor.",
+      "approach": "Sensör serilerinden 15-60 dakika önce sapma öğrenen anomaly modeli; alarm yorgunluğunu azaltan tek eşik.",
+      "data": "BMS geçmişi (sıcaklık, nem, basınç, vana) ve iş emri kayıtları.",
+      "mvp": "Tek salonda 30 günlük geçmişle baseline; günlük 10 alarmdan 3'ünü önceliklendirme.",
+      "kpi": "Önceden yakalanan arıza oranı, yanlış alarm/gün ve MTTR.",
+      "guardrail": "Kritik alarm eşiği otomatik değişmez; saha onayı gerekir.",
+      "risk": "Etiketli arıza azlığı ve BMS veri kalitesi.",
+      "stack": "Python, pandas, scikit-learn, Grafana",
+      "impact": 5,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "enerji",
+    "name": "Enerji ve kamu hizmetleri",
+    "group": "Altyapı",
+    "pattern": "forecast",
+    "line": "Şebeke yükünü hava ve tatille birlikte tahmin et.",
+    "project": {
+      "title": "Şebeke yük tahmini",
+      "problem": "Gün öncesi yük tahmini hava ve tatil etkilerini kaçırıyor; dengeleme maliyeti büyüyor.",
+      "approach": "Hava durumu, takvim ve geçmiş tüketimle saatlik tahmin; belirsizlik aralığı da üretilir.",
+      "data": "SCADA yük ölçümleri, hava durumu, tatil takvimi ve bakım kayıtları.",
+      "mvp": "Bir fiderde 14 günlük backtest; gün öncesi tahminle gerçekleşen yükü karşılaştırma.",
+      "kpi": "MAPE, pik saat hatası ve dengeleme sapması.",
+      "guardrail": "Tahmin operatöre öneri olarak gider; otomatik santral emri üretmez.",
+      "risk": "Veri boşlukları ve ani sanayi yükleri.",
+      "stack": "Python, LightGBM, Prophet, FastAPI",
+      "impact": 5,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "uretim",
+    "name": "Üretim ve sanayi",
+    "group": "Sanayi",
+    "pattern": "anomaly",
+    "line": "Duruşun kök nedenini vardiya bitmeden bul.",
+    "project": {
+      "title": "Hat duruşu kök nedeni",
+      "problem": "Duruşlar vardiya notunda kalıyor; aynı kök neden her seferinde yeniden aranıyor.",
+      "approach": "MES ve PLC alarmlarını olay örüntülerine çevirip en olası kök nedeni sıralayan sınıflandırıcı.",
+      "data": "MES üretim kaydı, PLC alarmları, bakım iş emirleri ve vardiya notları.",
+      "mvp": "Tek hatta 90 günlük log; ilk üç kök neden önerisi.",
+      "kpi": "İlk üçte doğru kök neden ve tekrar duruş süresi.",
+      "guardrail": "Bakım emri otomatik açılmaz; usta onayı gerekir.",
+      "risk": "Etiket kalitesi ve vardiya notlarının dağınıklığı.",
+      "stack": "Python, scikit-learn, SQL, Grafana",
+      "impact": 4,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "lojistik",
+    "name": "Lojistik ve ulaşım",
+    "group": "Sanayi",
+    "pattern": "forecast",
+    "line": "Gecikmeyi kargo yola çıkmadan söyle.",
+    "project": {
+      "title": "Teslim gecikmesi tahmini",
+      "problem": "Gecikme kargo çıktıktan sonra söyleniyor; müşteri boşuna bekliyor.",
+      "approach": "Rota, hava, gümrük ve geçmiş performanstan sevkiyat risk skoru.",
+      "data": "TMS sevkiyat kaydı, GPS, gümrük durumu ve hava verisi.",
+      "mvp": "Bir koridorda 30 günlük skor; yüksek riskli sevkiyat listesi.",
+      "kpi": "Gecikmeyi 24 saat önce yakalama ve boş kuyruk oranı.",
+      "guardrail": "Müşteriye otomatik taahhüt gönderilmez; operasyon onayı.",
+      "risk": "Gümrük verisi gecikmeli; SLA'lar müşteriye göre değişiyor.",
+      "stack": "Python, LightGBM, Power BI",
+      "impact": 4,
+      "effort": 2
+    }
+  },
+  {
+    "slug": "its",
+    "name": "Otoyol ve akıllı ulaşım",
+    "group": "Altyapı",
+    "pattern": "anomaly",
+    "line": "Şerit arızasını trafik sıkışmadan yakala.",
+    "project": {
+      "title": "Şerit arıza erken uyarı",
+      "problem": "Okuyucu ve bariyer arızası ancak trafik sıkışınca fark ediliyor.",
+      "approach": "İşlem süresi, okuma oranı ve hata kodlarından anomali; saha ekibine iş listesi.",
+      "data": "HGS/OGS işlemleri, ekipman logu ve arıza kayıtları.",
+      "mvp": "Tek istasyonda 14 gün; günlük anomali listesi.",
+      "kpi": "Arıza öncesi uyarı ve ortalama müdahale süresi.",
+      "guardrail": "Şerit otomatik kapatılmaz; vardiya sorumlusu karar verir.",
+      "risk": "Yanlış alarm ve bakım kapasitesi.",
+      "stack": "Python, pandas, scikit-learn, n8n",
+      "impact": 5,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "insaat",
+    "name": "İnşaat ve altyapı",
+    "group": "Sanayi",
+    "pattern": "forecast",
+    "line": "Gecikmeyi hakedişten önce gör.",
+    "project": {
+      "title": "İş programı sapma riski",
+      "problem": "Gecikme hakedişte görünüyor; erken uyarı yok.",
+      "approach": "İlerleme, hava, tedarik ve izin verisinden haftalık risk skoru.",
+      "data": "Primavera/MS Project planı, saha ilerleme, satın alma ve izin kayıtları.",
+      "mvp": "Bir blokta sekiz haftalık risk tablosu.",
+      "kpi": "Kritik yol sapmasını iki hafta önce yakalama.",
+      "guardrail": "Sözleşme cezası veya süre uzatımı otomatik hesaplanmaz.",
+      "risk": "İlerleme verisi öznel; tedarik gecikmeleri kayıt dışı.",
+      "stack": "Python, pandas, Power BI",
+      "impact": 4,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "saglik",
+    "name": "Sağlık",
+    "group": "Hizmet",
+    "pattern": "triage",
+    "line": "Kritik tetkiki kuyruğun önüne al.",
+    "project": {
+      "title": "Radyoloji önceliklendirme",
+      "problem": "Tetkikler sırayla okunuyor; kritik bulgu kuyrukta bekliyor.",
+      "approach": "İstek formu ve görüntü meta verisinden triage skoru; hekim onayı zorunlu.",
+      "data": "RIS/PACS meta, istek formu ve ön rapor; hasta kimliği maskelenir.",
+      "mvp": "Retrospektif 500 tetkikte sıralama; hekim onayıyla karşılaştırma.",
+      "kpi": "Kritik bulgu okunma süresi ve yanlış öncelik oranı.",
+      "guardrail": "Tanı konmaz; yalnız sıralama önerilir. Hekim onayı olmadan akış değişmez.",
+      "risk": "Regülasyon, etiketli veri azlığı ve sorumluluk.",
+      "stack": "Python, MONAI, FastAPI, HL7/FHIR",
+      "impact": 5,
+      "effort": 5
+    }
+  },
+  {
+    "slug": "finans",
+    "name": "Finans ve sigorta",
+    "group": "Hizmet",
+    "pattern": "risk",
+    "line": "Temerrüdü ödeme geçmişinden önce gör.",
+    "project": {
+      "title": "KOBİ kredi erken uyarı",
+      "problem": "Temerrüt ödeme geçmişinde geç görünüyor; portföy riski büyüyor.",
+      "approach": "Nakit akışı, sektör ve ödeme davranışıyla erken uyarı skoru; açıklanabilir.",
+      "data": "Hesap hareketleri, kredi kaydı, sektör ve makro göstergeler.",
+      "mvp": "Bir portföyde altı ay backtest; riskli 50 müşteri listesi.",
+      "kpi": "NPL'yi üç ay önce yakalama ve yanlış pozitif oranı.",
+      "guardrail": "Kredi kararı otomatik verilmez; insan incelemesi ve gerekçe.",
+      "risk": "KVKK, model ayrımcılığı ve açıklanabilirlik.",
+      "stack": "Python, XGBoost, SHAP, SQL",
+      "impact": 5,
+      "effort": 4
+    }
+  },
+  {
+    "slug": "perakende",
+    "name": "Perakende ve AVM",
+    "group": "Hizmet",
+    "pattern": "vision",
+    "line": "Raf boşluğunu müşteri şikayetinden önce gör.",
+    "project": {
+      "title": "Raf boşluğu tespiti",
+      "problem": "Raf boşluğu müşteri şikayetiyle fark ediliyor; satış kaybı görünmüyor.",
+      "approach": "Raf kamerasından boşluk ve yanlış ürün tespiti; mağaza ekibine görev.",
+      "data": "Raf kamerası, planogram ve SKU listesi.",
+      "mvp": "Bir mağazada 10 raf; günde iki tur.",
+      "kpi": "Raf doluluk oranı ve tespit süresi.",
+      "guardrail": "Otomatik sipariş açılmaz; mağaza müdürü onayı.",
+      "risk": "Kamera açısı, ışık ve müşteri mahremiyeti.",
+      "stack": "Python, YOLO, OpenCV, edge cihaz",
+      "impact": 4,
+      "effort": 4
+    }
+  },
+  {
+    "slug": "turizm",
+    "name": "Turizm ve konaklama",
+    "group": "Hizmet",
+    "pattern": "forecast",
+    "line": "Fiyatı talep dalgalanmasına göre ayarla.",
+    "project": {
+      "title": "Talep ve fiyat tahmini",
+      "problem": "Fiyat elle belirleniyor; talep dalgalanması kaçırılıyor.",
+      "approach": "Rezervasyon, uçuş, etkinlik ve hava verisiyle günlük talep ve fiyat önerisi.",
+      "data": "PMS rezervasyon, kanal yöneticisi, uçuş ve etkinlik takvimi.",
+      "mvp": "Bir otelde 60 günlük backtest; günlük fiyat önerisi.",
+      "kpi": "RevPAR, doluluk ve öneri dönüşümü.",
+      "guardrail": "Fiyat otomatik yayımlanmaz; gelir yöneticisi onayı.",
+      "risk": "Rakip fiyat verisi ve sezonluk kırılmalar.",
+      "stack": "Python, Prophet, LightGBM, Metabase",
+      "impact": 4,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "telekom",
+    "name": "Telekomünikasyon",
+    "group": "Altyapı",
+    "pattern": "anomaly",
+    "line": "Baz istasyonu arızasını abone aramadan yakala.",
+    "project": {
+      "title": "Şebeke arıza tahmini",
+      "problem": "Baz istasyonu arızası abone şikayetiyle geliyor.",
+      "approach": "Alarm, güç, sıcaklık ve trafik verisinden hücre risk skoru.",
+      "data": "OSS alarmları, enerji kayıtları, trafik ve saha verisi.",
+      "mvp": "Bir bölgede 30 gün; günlük riskli hücre listesi.",
+      "kpi": "MTTR ve tekrarlayan arıza oranı.",
+      "guardrail": "Şebeke yapılandırması otomatik değişmez.",
+      "risk": "Alarm seli ve topoloji verisinin eksikliği.",
+      "stack": "Python, Kafka, scikit-learn, Grafana",
+      "impact": 4,
+      "effort": 4
+    }
+  },
+  {
+    "slug": "kamu",
+    "name": "Kamu ve belediye",
+    "group": "Kamu",
+    "pattern": "rag",
+    "line": "Eksik evrakı başvuru sahibi gitmeden söyle.",
+    "project": {
+      "title": "İmar/ruhsat ön değerlendirme",
+      "problem": "Evrak eksikliği haftalar sonra anlaşılıyor; başvuru sahibi tekrar geliyor.",
+      "approach": "Dilekçe ve eklerinden eksik veya çelişki çıkaran RAG; memur onayı.",
+      "data": "Mevzuat metni, başvuru formu ve ekler; kişisel veri maskelenir.",
+      "mvp": "Tek ruhsat türünde 100 başvuru; eksik evrak listesi.",
+      "kpi": "İlk inceleme süresi ve eksik evrak turu.",
+      "guardrail": "Karar önerilmez; memur incelemesi zorunlu.",
+      "risk": "Mevzuat değişimi ve kişisel veri.",
+      "stack": "Python, embeddings, pgvector, FastAPI",
+      "impact": 4,
+      "effort": 4
+    }
+  },
+  {
+    "slug": "egitim",
+    "name": "Eğitim",
+    "group": "Hizmet",
+    "pattern": "recommendation",
+    "line": "Öğrencinin takıldığı yeri soru logundan bul.",
+    "project": {
+      "title": "Öğrenme boşluğu koçu",
+      "problem": "Aynı konu tekrar anlatılıyor; öğrencinin nerede takıldığı bilinmiyor.",
+      "approach": "Soru loglarından bilgi boşluğu çıkarıp 10 dakikalık çalışma önerisi.",
+      "data": "Quiz ve sınav sonuçları, konu etiketleri, çalışma süresi.",
+      "mvp": "Bir dersin dört konusu; 30 öğrenci pilotu.",
+      "kpi": "Konu mastery ve tekrar oranı.",
+      "guardrail": "Not veya sıralama açıklanmaz; öğretmen onayı.",
+      "risk": "Öğrenci mahremiyeti ve eksik etiket.",
+      "stack": "Python, pandas, IRT, Next.js",
+      "impact": 3,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "tarim",
+    "name": "Tarım ve gıda",
+    "group": "Sanayi",
+    "pattern": "optimization",
+    "line": "Sulamayı takvimden değil topraktan yönet.",
+    "project": {
+      "title": "Sulama optimizasyonu",
+      "problem": "Sulama takvimle yapılıyor; su ve enerji boşa gidiyor.",
+      "approach": "Toprak nemi, hava ve bitki evresinden günlük sulama önerisi.",
+      "data": "Toprak nem sensörü, hava istasyonu, parsel ve pompa kaydı.",
+      "mvp": "Bir parselde dört hafta; iki sulama stratejisini karşılaştırma.",
+      "kpi": "Su ve enerji tasarrufu, verim.",
+      "guardrail": "Vana otomatik açılmaz; çiftçi onayı.",
+      "risk": "Sensör bakımı ve kırsal bağlantı.",
+      "stack": "Python, IoT, InfluxDB, Grafana",
+      "impact": 4,
+      "effort": 3
+    }
+  },
+  {
+    "slug": "savunma",
+    "name": "Savunma ve havacılık",
+    "group": "Sanayi",
+    "pattern": "anomaly",
+    "line": "Bakımı saatten önce bileşenin durumuna göre planla.",
+    "project": {
+      "title": "Bakım öngörüsü",
+      "problem": "Bakım saat bazlı yapılıyor; arıza sürpriz oluyor.",
+      "approach": "Sensör ve bakım kaydından bileşen risk skoru; insan onayı.",
+      "data": "HUMS sensörleri, bakım kaydı ve uçuş saati.",
+      "mvp": "Tek bileşende 12 ay backtest.",
+      "kpi": "AOG ve plansız bakım oranı.",
+      "guardrail": "Uçuş kararı veya parça değişimi otomatik değil.",
+      "risk": "İhracat kontrolü, sertifikasyon ve veri gizliliği.",
+      "stack": "Python, anomaly detection, edge",
+      "impact": 5,
+      "effort": 5
+    }
+  },
+  {
+    "slug": "profesyonel",
+    "name": "Profesyonel hizmetler",
+    "group": "Hizmet",
+    "pattern": "rag",
+    "line": "Sözleşmedeki riskli maddeyi imzadan önce bul.",
+    "project": {
+      "title": "Sözleşme risk tarayıcı",
+      "problem": "Sözleşme maddeleri elle taranıyor; risk geç görülüyor.",
+      "approach": "Sözleşme ve eklerini RAG ile tarayıp riskli madde ve eksik ek listesi.",
+      "data": "Sözleşme, ekler ve şirket playbook'u; müşteri adı maskelenir.",
+      "mvp": "20 sözleşmede 10 risk kategorisi.",
+      "kpi": "İnceleme süresi ve kaçan madde oranı.",
+      "guardrail": "Hukuki görüş değil; avukat onayı.",
+      "risk": "Gizlilik ve mevzuat farkı.",
+      "stack": "Python, LLM API, pgvector, Next.js",
+      "impact": 4,
+      "effort": 3
+    }
+  }
+]
