@@ -515,9 +515,9 @@ table.data td.val {
 }
 
 @media (max-width: 480px) {
-  .hero { padding-block: 2rem 1.1rem; }
+  .hero { padding-block: 1.9rem 1rem; }
   .hero h1, .h1-alt { font-size: clamp(2rem, 8.4vw, 2.75rem); }
-  .kpis { margin-top: 1.8rem; }
+  .kpis { margin-top: 1.7rem; }
   .kpi { padding-right: .7rem; }
   .kpi__k { font-size: 11px; }
   .ctl { min-width: 44px; min-height: 44px; }
