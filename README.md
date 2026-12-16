@@ -1,39 +1,40 @@
 # huseyin-karaoglu.github.io
 
-Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS + ~140 satır JS.
+Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS, JS yok.
 
 - **Yayın:** GitHub Pages (bu depo, `main` dalı, kök dizin)
-- **Tasarım dili:** `../DESIGN.md` — marka platformu `company/knowledge/brand/marka-platformu.md` §8
-- **Bağımlılık:** yok (harici font: IBM Plex, Google Fonts CDN). Çerez yok, izleme yok, analitik yok.
-- **Diller:** TR birincil, EN ikincil (`html[lang]` ile; iki metin de işaretlemede durur, JS'siz de okunur)
-- **Tema:** grafit (varsayılan) / kâğıt; tercih `localStorage`'da, ilk boyamadan önce uygulanır
+- **Tasarım dili:** `../DESIGN.md` — krem/siyah, Geist Sans + Geist Mono, numaralı bloklar
+- **Referans:** contentarchitecture.dev'in editoryal ritmi; içerik ve iddialar bize ait
+- **Bağımlılık:** yok (harici font: Geist, Google Fonts CDN). Çerez yok, izleme yok, analitik yok.
+- **Diller:** TR birincil; EN özet tek blok (`lang="en"`), JS'siz
 
 ## Dosyalar
 
 | Yol | İçerik |
 |---|---|
-| `index.html` | Tek sayfa: konum, omurga, kanıt, sistemler, sertifikalar, iletişim |
-| `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları, token tabanlı) |
-| `assets/styles.css` | Tüm tasarım: token'lar, tipografi, düzen, baskı ve `prefers-reduced-motion` |
-| `assets/app.js` | Tema, dil, aria etiketleri, scroll-reveal, omurga dolumu, aktif bölüm |
-| `assets/og.png` | 1200×630 sosyal önizleme (`../tools/make_og.py` üretir, IBM Plex) |
+| `index.html` | Tek sayfa: hero, 001 işler, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 sorular, 007 iletişim |
+| `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
+| `assets/styles.css` | Token'lar, tipografi, blok ritmi, responsive, baskı |
+| `assets/og.png` | 1200×630 sosyal önizleme (`../tools/make_og.py`, Geist) |
 | `assets/HK_CV_2026_TR.pdf` | CV (indirilebilir) |
 | `.nojekyll` | Pages'in Jekyll işlemesini kapatır |
+
+`assets/app.js` kaldırıldı: tema ve dil düğmeleri yok, sayfa statik.
 
 ## Yerel önizleme
 
 ```bash
-python3 -m http.server 8088 --directory /home/hk/github-profile/site
-# http://127.0.0.1:8088/
+python3 -m http.server 8099 --directory /home/hk/github-profile/site
+# http://127.0.0.1:8099/
 ```
 
 ## Doğrulama (yayın öncesi zorunlu)
 
-1. `scrollWidth === innerWidth` — 320 / 390 / 768 / 1280 / 1920 genişliklerinde taşma yok
-2. `curl -sS -o /dev/null -w '%{http_code}'` → `200`
-3. Dil ve tema düğmeleri: tıklama sonrası `html[lang]` / `html[data-theme]` değişiyor, tercih kalıcı
-4. `[data-reveal]` öğeleri `prefers-reduced-motion` açıkken görünür kalıyor
-5. Kanıt tablosunda değerler amber + mono; KPI değeri ile etiketi aynı x'te başlıyor
+1. `scrollWidth === innerWidth` — 320 / 390 / 768 / 1024 / 1440 / 1920
+2. Hero yüksekliği ≤ 900px (1440), ≤ 800px (1024); h1 2–4 satır
+3. `curl -sS -o /dev/null -w '%{http_code}'` → `200`
+4. Altı vaka satırı, 004 kanıt tablosu ve iki depo bağlantısı canlı HTML'de var
+5. OG görseli 1200×630, metin taşması yok; `404.html` 404 döndürür
 
 ## Yayın
 
@@ -45,6 +46,6 @@ curl -sS -o /dev/null -w '%{http_code}' https://huseyin-karaoglu.github.io/
 
 ## Sınırlar
 
-- Bu sayfa bir CV değil, kanıt sicilidir. Ölçmediğim sayıyı yazmam; CV beyanı olan değer “CV” etiketi taşır.
-- “%100 uptime” iddiası yoktur; fiber uzunluğu, sözleşme tutarı ve müşteriye özel metrik yayımlanmaz.
+- Bu sayfa bir CV değil, kanıt sicilidir. Ölçmediğim sayıyı yazmam; CV beyanı olan değer "CV" etiketi taşır.
+- "%100 uptime" iddiası yoktur; fiber uzunluğu, sözleşme tutarı ve müşteriye özel metrik yayımlanmaz.
 - CV PDF'i telefon numarası içermez (public sürüm); tam sürüm talep üzerine paylaşılır.
