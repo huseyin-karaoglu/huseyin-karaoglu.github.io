@@ -1,6 +1,6 @@
 # huseyin-karaoglu.github.io
 
-Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS, JS yok.
+Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS + küçük hareket katmanı.
 
 - **Yayın:** GitHub Pages (bu depo, `main` dalı, kök dizin)
 - **Tasarım dili:** `DESIGN.md` — krem/siyah, Geist Sans + Geist Mono, numaralı bloklar
@@ -15,12 +15,13 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Tek HTML + tek CSS, 
 | `index.html` | Tek sayfa: hero, 001 işler, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 vitrin, 007 sorular, 008 iletişim |
 | `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
 | `assets/styles.css` | Token'lar, tipografi, blok ritmi, responsive, baskı |
+| `assets/app.js` | Scroll reveal, sayaç, SSS geçişi; azaltılmış harekette susar |
 | `assets/og.png` | 1200×630 sosyal önizleme (`../tools/make_og.py`, Geist) |
 | `assets/showcase/*.jpg` | Vitrin: altı canlı sayfanın 16:10 ekran görüntüsü (900×563) |
 | `assets/HK_CV_2026_TR.pdf` | CV (indirilebilir) |
 | `.nojekyll` | Pages'in Jekyll işlemesini kapatır |
 
-`assets/app.js` kaldırıldı: tema ve dil düğmeleri yok, sayfa statik.
+Hareket katmanı bağımsız: JS kapalıysa içerik görünür kalır, yalnız geçişler durur.
 
 ## Yerel önizleme
 

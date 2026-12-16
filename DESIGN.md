@@ -53,7 +53,8 @@ serif başlık + amber vurgu kombinasyonu (ilk sürümün hatası).
 - Krem üstü siyah ~14:1; koyu blokta beyaz ~13:1; `--muted` krem üstü ≥ 4.5:1
 - Klavye: görünür `:focus-visible`, atlama bağlantısı, semantik başlık sırası
 - Dil: `lang="tr"`; İngilizce özet `lang="en"` ve tek blok
-- JS yok: tema/dil düğmesi yok, içerik JS'siz okunur
+- JS yalnız hareket katmanı: scroll reveal, sayaç, SSS geçişi; içerik JS'siz okunur
+- `prefers-reduced-motion` açıkken tüm geçişler kapanır, içerik görünür kalır
 
 ## Doğrulama
 - `scrollWidth === innerWidth` — 320 / 390 / 768 / 1024 / 1440 / 1920
