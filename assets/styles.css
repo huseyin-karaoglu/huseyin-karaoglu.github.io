@@ -170,6 +170,22 @@ table.data td:last-child { color: var(--muted); }
 .lab p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 46ch; }
 @media (max-width: 760px) { .lab { grid-template-columns: 1fr; } }
 
+/* --------------------------------------------------------------- vitrin */
+.showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 2rem; }
+.shot { display: block; text-decoration: none; }
+.shot__frame { border: 1px solid var(--line); overflow: hidden; background: var(--white); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.shot:hover img { opacity: .9; }
+.shot h3 { margin: .7rem 0 .15rem; font-size: 1.05rem; font-weight: 500; letter-spacing: -.01em; }
+.shot p { margin: 0; color: var(--muted); font-size: .92rem; max-width: 48ch; }
+.shot__meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+@media (max-width: 760px) { .showcase { grid-template-columns: 1fr; gap: 1.8rem; } }
+
+/* --------------------------------------------------------------- terminal */
+.term { margin: 1.8rem 0 0; border: 1px solid var(--line); background: var(--black); color: var(--white); padding: 1.1rem 1.2rem; overflow-x: auto; font-family: var(--mono); font-size: .78rem; line-height: 1.75; }
+.term__label { display: block; margin: 0 0 .55rem; color: var(--dark-muted); font-size: .7rem; letter-spacing: .02em; }
+.term .dim { color: var(--dark-muted); }
+
 /* --------------------------------------------------------------- faq */
 .faq { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
