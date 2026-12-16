@@ -19,6 +19,7 @@
   border-top: 1px solid var(--line);
 }
 .sector-rail { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 120px); overflow: auto; }
+.sector-mobile { display: none !important; }
 .sector-rail__list { display: grid; margin-top: .7rem; }
 .sector-rail button {
   text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line);
@@ -69,7 +70,8 @@
 
 @media (max-width: 900px) {
   .sector-app { grid-template-columns: 1fr; gap: 1.5rem; }
-  .sector-rail { position: static; max-height: none; }
+  .sector-rail { display: none; }
+  .sector-mobile { display: grid !important; }
   .sector-rail__list { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
   .sector-list__row { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .sector-list__row a { grid-column: 2; }

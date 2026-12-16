@@ -52,6 +52,10 @@ await mobile.goto(`${BASE}/sektorler.html#saglik`, { waitUntil: "networkidle" })
 await mobile.waitForFunction(() => document.querySelector("#agent-title")?.textContent.includes("Radyoloji"));
 const mobileRows = await mobile.locator("#sector-rail button").count();
 if (mobileRows !== 16) throw new Error(`mobil sektör rayı 16 değil: ${mobileRows}`);
+if (!(await mobile.locator("#sector-select").isVisible())) throw new Error("mobil sektör seçici görünmüyor");
+if ((await mobile.locator("#sector-select option").count()) !== 16) throw new Error("mobil seçicide 16 sektör yok");
+await mobile.selectOption("#sector-select", "finans");
+await mobile.waitForFunction(() => document.querySelector("#agent-title")?.textContent.includes("KOBİ"));
 const mobileSectorOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 if (mobileSectorOverflow > 0) throw new Error(`mobil sektör taşması: ${mobileSectorOverflow}`);
 
