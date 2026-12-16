@@ -41,6 +41,8 @@ Yeşil/amber/petrol/kil denemeleri bu sürümde kaldırıldı.
 - Ritim: açık → koyu → açık → dim → açık → açık → açık → koyu
 - Vitrin: iki sütun, 16:10 gerçek ekran görüntüleri; her kutu canlı sayfaya gider
 - Kanıt bloğunda gerçek terminal çıktısı (`node tests/selftest.mjs`) monospace kutuda
+- Sektörler menüsü: iki sütun 16 link; mobilde tek sütun panel; Escape ve dış tık kapatır
+- Sektör sayfası: 260 px rail + ajan paneli; 3 fırsat, 14 günlük brief, yazdır/kopyala
 - İşler ve deneyim **satır** düzeninde: mono numara solda, içerik sağda, 1px çizgi
 - Süsleme yok: gölge, yuvarlak köşe, gradyan, cam efekti, ikon seti yok
 

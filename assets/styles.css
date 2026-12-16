@@ -289,6 +289,47 @@ table.data td:last-child { color: var(--muted); }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* --------------------------------------------------------------- sektör menüsü */
+.nav__item { position: relative; }
+.nav__toggle {
+  font: inherit; color: var(--muted); background: none; border: 0;
+  padding: 0; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center;
+}
+.nav__toggle[aria-expanded="true"], .nav__toggle:hover { color: var(--black); }
+.sector-menu {
+  position: absolute; top: calc(100% + 28px); right: 0; z-index: 30;
+  width: min(560px, calc(100vw - 2rem));
+  background: var(--cream); border: 1px solid var(--line); padding: 1rem 1.1rem 1.2rem;
+}
+.sector-menu__head {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding-bottom: .6rem; border-bottom: 1px solid var(--line); margin-bottom: .4rem;
+}
+.sector-menu__head a { text-decoration: none; font-size: .85rem; }
+.sector-menu__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.4rem;
+}
+.sector-menu__list a {
+  display: block; padding: .38rem 0; border-bottom: 1px solid var(--line);
+  text-decoration: none; font-size: .86rem; line-height: 1.25;
+}
+.sector-menu__list a:hover { color: var(--black); }
+
+@media (max-width: 1100px) {
+  .nav > a { display: none; }
+  .nav__item--menu { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .nav { display: flex; gap: .3rem; }
+  .nav > a { display: none; }
+  .nav__item--menu { margin-left: auto; }
+  .sector-menu { right: 0; width: min(92vw, 480px); }
+}
+@media (max-width: 520px) {
+  .sector-menu { position: fixed; top: 72px; left: 0; right: 0; width: auto; border-left: 0; border-right: 0; }
+}
+
 /* --------------------------------------------------------------- baskı */
 @media print {
   .bar, .cta, .hero__right, .foot { display: none; }

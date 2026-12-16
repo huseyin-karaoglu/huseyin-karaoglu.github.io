@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sektörler ve Sektör Ajanı — Hüseyin Karaoğlu</title>
+  <meta name="description" content="16 sektör, her biri için 2 haftalık AI pilot projesi. Sektörü seç, fırsat kuyruğunu gör, brief'i üret.">
+  <meta name="theme-color" content="#F1EEE7">
+  <link rel="canonical" href="https://huseyin-karaoglu.github.io/sektorler.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sektörler ve Sektör Ajanı — Hüseyin Karaoğlu">
+  <meta property="og:description" content="16 sektör, her biri için 2 haftalık AI pilot projesi. Sektörü seç, fırsat kuyruğunu gör, brief'i üret.">
+  <meta property="og:url" content="https://huseyin-karaoglu.github.io/sektorler.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EEE7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='500' fill='%23232323'%3EHK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/sektorler.css">
+</head>
+<body>
+  <a class="skip" href="#ajan">İçeriğe geç</a>
+
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a class="mark" href="index.html">Hüseyin <span>Karaoğlu</span></a>
+      <nav class="nav" aria-label="Bölümler">
+        <a href="index.html#isler">001 / İşler</a>
+        <a href="index.html#kanit">004 / Kanıt</a>
+        <a href="index.html#vitrin">006 / Vitrin</a>
+        <div class="nav__item nav__item--menu">
+          <button class="nav__toggle" id="sector-toggle" type="button"
+                  aria-expanded="false" aria-controls="sector-menu">Sektörler <span aria-hidden="true">▾</span></button>
+          <div class="sector-menu" id="sector-menu" hidden>
+            <div class="sector-menu__head"><span class="mono">16 SEKTÖR</span><a href="#sektor-listesi">Tümü →</a></div>
+            <ul class="sector-menu__list" id="sector-menu-list"></ul>
+            <noscript><a href="#sektor-listesi">Sektör listesi</a></noscript>
+          </div>
+        </div>
+        <noscript><a href="#sektor-listesi">Sektörler</a></noscript>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ajan">
+    <section class="wrap subhero">
+      <p class="kicker">Sektör Ajanı · kural tabanlı demo</p>
+      <h1>Sektörünüzü seçin. <em>Ajan pilot projeyi çıkarsın.</em></h1>
+      <p class="subhero__lead">16 sektörün her biri için bir AI fırsatı, 2 haftalık pilot planı ve ölçülecek KPI. Sektörü seçin; ajan üç fırsatı tarar, birini brief'e çevirir.</p>
+      <p class="mono subhero__meta">Referans akış: Aralık 2026 proaktif ajanları · marka/kopya kullanılmadı</p>
+    </section>
+
+    <section class="wrap sector-app" aria-label="Sektör ajanı">
+      <aside class="sector-rail" aria-label="Sektörler">
+        <p class="mono">SEKTÖRLER</p>
+        <div id="sector-rail" class="sector-rail__list"></div>
+      </aside>
+      <div class="agent" id="agent">
+        <div class="agent__head">
+          <p class="mono" id="agent-label">SEÇİM BEKLENİYOR</p>
+          <h2 id="agent-title">Bir sektör seçin.</h2>
+        </div>
+        <div class="agent__controls" id="agent-controls" hidden>
+          <label>Şirket büyüklüğü
+            <select id="company-size">
+              <option value="kucuk">1–50</option>
+              <option value="orta" selected>51–250</option>
+              <option value="buyuk">251+</option>
+            </select>
+          </label>
+          <label>Veri olgunluğu
+            <select id="data-maturity">
+              <option value="yok">Yok / dağınık</option>
+              <option value="orta" selected>Kısmi</option>
+              <option value="hazir">Hazır</option>
+            </select>
+          </label>
+          <button class="btn btn--solid" id="scan" type="button">Üç fırsatı tara</button>
+        </div>
+        <div id="agent-output" class="agent__output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block" id="sektor-listesi">
+      <div class="wrap">
+        <div class="block__head">
+          <div class="label">SEKTÖRLER / 16</div>
+          <div><h2>Tüm sektörler.</h2><p>Her satır bir pilot proje. “Bu sektörle başla” seçimi ajana taşır.</p></div>
+        </div>
+        <div id="sector-list" class="sector-list"></div>
+        <noscript><p>Liste için JavaScript gerekir. Doğrudan sektör verisi: <a href="data/sectors.json">data/sectors.json</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <span>Hüseyin Karaoğlu · Sektör Ajanı</span>
+      <span>2026 · kural tabanlı demo</span>
+    </div>
+  </footer>
+
+  <script src="assets/sektor-menu.js" defer></script>
+  <script src="assets/sektorler.js" defer></script>
+</body>
+</html>
