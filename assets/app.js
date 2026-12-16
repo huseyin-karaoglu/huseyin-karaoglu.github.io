@@ -34,6 +34,24 @@
 
   nodes.forEach((node) => io.observe(node));
 
+  // Emniyet: gözlemci gecikirse görünür alandaki öğeleri hemen aç.
+  let ticking = false;
+  const revealVisible = () => {
+    const vh = window.innerHeight;
+    nodes.forEach((el) => {
+      if (el.classList.contains('in')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94 && rect.bottom > 0) el.classList.add('in');
+    });
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { revealVisible(); ticking = false; });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  revealVisible();
+
   const counters = [...document.querySelectorAll('[data-count]')];
   const animate = (el) => {
     const target = Number(el.dataset.count);
