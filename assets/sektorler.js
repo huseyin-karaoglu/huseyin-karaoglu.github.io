@@ -7,6 +7,7 @@
   const controls = document.querySelector("#agent-controls");
   const output = document.querySelector("#agent-output");
   const scan = document.querySelector("#scan");
+  const sectorSelect = document.querySelector("#sector-select");
   if (!rail || !list || !agent || !label || !title || !controls || !output || !scan) return;
 
   const state = { sectors: [], selected: null, queue: [] };
@@ -33,6 +34,16 @@
       fragment.append(button);
     });
     rail.replaceChildren(fragment);
+  };
+
+  const renderSelect = () => {
+    if (!sectorSelect) return;
+    const fragment = document.createDocumentFragment();
+    state.sectors.forEach((sector) => {
+      const option = el("option", { value: sector.slug }, sector.name);
+      fragment.append(option);
+    });
+    sectorSelect.replaceChildren(fragment);
   };
 
   const renderList = () => {
@@ -122,6 +133,7 @@
     ];
 
     label.textContent = `BRIEF / ${sector.name}`;
+    title.textContent = project.title;
     output.replaceChildren();
     const brief = el("article", { className: "brief" });
     brief.append(
@@ -179,11 +191,13 @@
     state.selected = sector;
     state.queue = [];
     setHash(sector.slug);
+    if (sectorSelect) sectorSelect.value = sector.slug;
     renderRail();
     renderAgent();
   };
 
   scan.addEventListener("click", scanSector);
+  sectorSelect?.addEventListener("change", (event) => selectSector(event.target.value));
 
   window.addEventListener("hashchange", () => {
     const slug = location.hash.slice(1);
@@ -198,6 +212,7 @@
     .then((sectors) => {
       state.sectors = sectors;
       renderList();
+      renderSelect();
       const initial = location.hash.slice(1);
       selectSector(initial || sectors[0].slug);
     })
