@@ -1,4 +1,4 @@
-# husseyinkaraoglu-alt.github.io
+# huseyin-karaoglu.github.io
 
 Hüseyin Karaoğlu — kişisel portfolyo sayfası. Tek HTML + tek CSS + ~70 satır JS.
 
@@ -39,7 +39,7 @@ python3 -m http.server 8088 --directory /home/hk/github-profile/site
 ```bash
 git add -A && git commit -m "deploy: ..." && git tag deploy-$(date +%Y%m%d-%H%M)
 git push origin main        # Pages: main / root
-curl -sS -o /dev/null -w '%{http_code}' https://husseyinkaraoglu-alt.github.io/
+curl -sS -o /dev/null -w '%{http_code}' https://huseyin-karaoglu.github.io/
 ```
 
 ## Sınır
