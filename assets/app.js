@@ -15,9 +15,11 @@
 
   function paintTheme(mode) {
     root.setAttribute('data-theme', mode);
+    var en = root.getAttribute('lang') === 'en';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
-      themeBtn.textContent = mode === 'light' ? 'GRAFİT' : 'KÂĞIT';
+      themeBtn.textContent = mode === 'light' ? (en ? 'GRAPHITE' : 'GRAFİT') : (en ? 'PAPER' : 'KÂĞIT');
+      themeBtn.setAttribute('aria-label', en ? 'Switch theme' : 'Temayı değiştir');
     }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', mode === 'light' ? '#F4F5F3' : '#1C2126');
@@ -44,11 +46,17 @@
   function paintLang(lang) {
     root.setAttribute('lang', lang);
     document.title = titles[lang] || titles.tr;
+    var en = lang === 'en';
+    var nav = document.querySelector('[data-nav-label]');
+    if (nav) nav.setAttribute('aria-label', en ? 'Sections' : 'Bölümler');
+    var skip = document.querySelector('.skip');
+    if (skip) skip.textContent = en ? 'Skip to content' : 'İçeriğe geç';
     if (langBtn) {
       langBtn.textContent = lang === 'tr' ? 'EN' : 'TR';
-      langBtn.setAttribute('aria-label', lang === 'tr' ? 'Switch to English' : "Türkçe'ye geç");
+      langBtn.setAttribute('aria-label', lang === 'tr' ? 'Switch to English' : 'Türkçeye geç');
       langBtn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     }
+    paintTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
   }
 
   var savedLang = store.get('hk-lang') === 'en' ? 'en' : 'tr';
