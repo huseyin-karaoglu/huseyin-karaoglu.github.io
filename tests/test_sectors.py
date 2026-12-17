@@ -90,6 +90,19 @@ class TestSectors(unittest.TestCase):
         self.assertNotIn("005 / Laboratuvar", html)
         self.assertNotIn("Sektör Ajanı", html)
 
+    def test_navigation_consistent(self):
+        labels = (
+            "001 / İşler", "002 / Yöntem", "003 / Yıllar", "004 / Kanıt",
+            "005 / Sistemler", "006 / Vitrin", "007 / Sorular", "008 / İletişim",
+            "009 / Sektörler",
+        )
+        for page in ("index.html", "sektorler.html"):
+            html = (ROOT / page).read_text(encoding="utf-8")
+            for needle in ('id="site-nav"', 'id="menu-toggle"', 'aria-controls="site-nav"'):
+                self.assertIn(needle, html, page)
+            for label in labels:
+                self.assertIn(label, html, page)
+
     def test_index_has_project_registry(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="row"'), 7)

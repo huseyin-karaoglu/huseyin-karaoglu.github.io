@@ -2,7 +2,25 @@
   const toggle = document.querySelector("#sector-toggle");
   const panel = document.querySelector("#sector-menu");
   const list = document.querySelector("#sector-menu-list");
+  const siteNav = document.querySelector("#site-nav");
+  const menuToggle = document.querySelector("#menu-toggle");
   if (!toggle || !panel || !list) return;
+
+  const narrow = window.matchMedia("(max-width: 1200px)");
+  const setMenu = (open) => {
+    if (!siteNav || !menuToggle) return;
+    siteNav.hidden = !open;
+    document.body.classList.toggle("nav-closed", !open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.textContent = open ? "Kapat" : "Menü";
+  };
+  if (siteNav && menuToggle) {
+    setMenu(!narrow.matches);
+    menuToggle.addEventListener("click", () => setMenu(siteNav.hidden));
+    const onWidth = (event) => setMenu(!event.matches);
+    if (narrow.addEventListener) narrow.addEventListener("change", onWidth);
+    else narrow.addListener(onWidth);
+  }
 
   const close = () => {
     toggle.setAttribute("aria-expanded", "false");

@@ -17,8 +17,8 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Statik sayfalar + ve
 | `data/sectors.json` | 16 sektör, 34 departman, 52 iş kaydı; menü ve uygulamanın tek veri kaynağı |
 | `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
 | `assets/styles.css` | Token'lar, tipografi, blok ritmi, menü, responsive, baskı |
+| `assets/sektor-menu.js` | Ortak üst menü: aç/kapat, 16 sektör paneli, Escape/dış tık |
 | `assets/app.js` | Scroll reveal, sayaç, SSS geçişi; azaltılmış harekette susar |
-| `assets/sektor-menu.js` | Sektör menüsünü JSON'dan doldurur; Escape/dış tık kapatır |
 | `assets/sektorler.js` | Sektör seçimi, departman sekmeleri, iş listesi, hash yönlendirme |
 | `assets/sektorler.css` | Sektör sayfası, departman sekmeleri ve iş kayıtları stilleri |
 | `assets/hero3d.js` | Hero sağ panelde monokrom Three.js saha ağı; azaltılmış harekette statik |
