@@ -18,6 +18,12 @@ page.on("console", (message) => {
 });
 
 await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+const caseCount = await page.locator(".row").count();
+if (caseCount !== 7) throw new Error(`vaka sayısı 7 değil: ${caseCount}`);
+const projectCount = await page.locator(".project").count();
+if (projectCount !== 10) throw new Error(`proje dosyası 10 değil: ${projectCount}`);
+const stat = await page.locator('.stats [data-count="7"]').count();
+if (stat !== 1) throw new Error("hero vaka sayacı 7 değil");
 await page.click("#sector-toggle");
 const menuCount = await page.locator("#sector-menu-list a").count();
 if (menuCount !== 16) throw new Error(`menüde 16 değil: ${menuCount}`);
@@ -59,6 +65,12 @@ await mobile.waitForFunction(() => document.querySelector("#agent-title")?.textC
 const mobileSectorOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 if (mobileSectorOverflow > 0) throw new Error(`mobil sektör taşması: ${mobileSectorOverflow}`);
 
+const narrow = await browser.newPage({ viewport: { width: 320, height: 800 } });
+narrow.on("pageerror", (error) => errors.push(String(error)));
+await narrow.goto(`${BASE}/`, { waitUntil: "networkidle" });
+const narrowOverflow = await narrow.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+if (narrowOverflow > 0) throw new Error(`320 taşma: ${narrowOverflow}`);
+
 if (errors.length) throw new Error(errors.join("\n"));
-console.log("PASS menü 16 · sektör · kuyruk 3 · brief · mobil menü · taşma 0");
+console.log("PASS menü 16 · sektör · kuyruk 3 · brief · mobil menü · 320 taşma 0");
 await browser.close();

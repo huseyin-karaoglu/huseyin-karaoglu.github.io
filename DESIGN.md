@@ -35,8 +35,8 @@ Yeşil/amber/petrol/kil denemeleri bu sürümde kaldırıldı.
 
 ## Düzen
 - Maks. 1280px; yatay boşluk `clamp(1.25rem, 5vw, 5rem)`; blok arası 64–128px
-- Hero: solda başlık + iki paragraf, sağda siyah "Kayıt / 2026" paneli (20+ / 6 / 50)
-- Numaralı bloklar: `001 / İşler`, `002 / Yöntem`, `003 / Yıllar`, `004 / Kanıt`,
+- Hero: solda başlık + iki paragraf, sağda siyah "Kayıt / 2026" paneli (20+ / 7 / 50)
+- Numaralı bloklar: `001 / İşler`, `001B / Proje dosyaları`, `002 / Yöntem`, `003 / Yıllar`, `004 / Kanıt`,
   `005 / Laboratuvar`, `006 / Vitrin`, `007 / Sorular`, `008 / İletişim`
 - Ritim: açık → koyu → açık → dim → açık → açık → açık → koyu
 - Vitrin: iki sütun, 16:10 gerçek ekran görüntüleri; her kutu canlı sayfaya gider

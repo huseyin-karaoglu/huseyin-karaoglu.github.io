@@ -63,6 +63,8 @@ class TestSectors(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="row"'), 7)
         self.assertIn('class="registry"', html)
+        self.assertIn('data-count="7"', html)
+        self.assertNotIn("Altı işe bakın", html)
         for name in (
             "KMO — Kuzey Marmara Otoyolu",
             "ICA — Yavuz Sultan Selim Köprüsü",
@@ -79,6 +81,8 @@ class TestSectors(unittest.TestCase):
     def test_project_files(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="project"'), 10)
+        for anchor in ("#deneyim", "#lab", "#sorular", "#proje-dosyalari"):
+            self.assertIn(f'href="{anchor}"', html)
         for anchor in ("p-kmo", "p-ica", "p-cok", "p-goi", "p-ano", "p-iga", "p-avrasya", "p-ado", "p-kgm", "p-bakad"):
             self.assertIn(f'id="{anchor}"', html)
 
