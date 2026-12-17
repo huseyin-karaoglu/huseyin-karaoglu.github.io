@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sektörler ve Sektör Ajanı — Hüseyin Karaoğlu</title>
-  <meta name="description" content="16 sektör, her biri için 2 haftalık pilot projesi. Sektörü seç, fırsat kuyruğunu gör, brief'i üret.">
+  <title>Sektörler ve sektör dosyaları — Hüseyin Karaoğlu</title>
+  <meta name="description" content="16 sektör, her sektörde departmanlar ve yapılan işler. Saha işleri, uygulamalar ve örnekler tür etiketiyle.">
   <meta name="theme-color" content="#F1EEE7">
   <link rel="canonical" href="https://huseyin-karaoglu.github.io/sektorler.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sektörler ve Sektör Ajanı — Hüseyin Karaoğlu">
-  <meta property="og:description" content="16 sektör, her biri için 2 haftalık pilot projesi. Sektörü seç, fırsat kuyruğunu gör, brief'i üret.">
+  <meta property="og:title" content="Sektörler ve sektör dosyaları — Hüseyin Karaoğlu">
+  <meta property="og:description" content="16 sektör, her sektörde departmanlar ve yapılan işler. Saha işleri, uygulamalar ve örnekler tür etiketiyle.">
   <meta property="og:url" content="https://huseyin-karaoglu.github.io/sektorler.html">
   <meta property="og:image" content="https://huseyin-karaoglu.github.io/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -48,13 +48,13 @@
 
   <main id="ajan">
     <section class="wrap subhero">
-      <p class="kicker">Sektör Ajanı · kural tabanlı demo</p>
-      <h1>Sektörünüzü seçin. <em>Ajan pilot projeyi çıkarsın.</em></h1>
-      <p class="subhero__lead">16 sektörün her biri için bir AI fırsatı, 2 haftalık pilot planı ve ölçülecek KPI. Sektörü seçin; ajan üç fırsatı tarar, birini brief'e çevirir.</p>
-      <p class="mono subhero__meta">16 sektör · 3 fırsat · 2 haftalık pilot</p>
+      <p class="kicker">Sektör dosyaları · kural tabanlı</p>
+      <h1>Sektörü seçin. <em>Departmanları ve işleri görün.</em></h1>
+      <p class="subhero__lead">16 sektörde departmanlar, her departmanda saha işleri, uygulamalar ve örnekler. Her kayıt türü etiketli: saha, uygulama, örnek. “Yapıldı” demediğim işi yapıldı gibi göstermem.</p>
+      <p class="mono subhero__meta" id="sector-meta">16 sektör · departmanlar · iş kayıtları</p>
     </section>
 
-    <section class="wrap sector-app" aria-label="Sektör ajanı">
+    <section class="wrap sector-app" aria-label="Sektör dosyaları">
       <aside class="sector-rail" aria-label="Sektörler">
         <p class="mono">SEKTÖRLER</p>
         <div id="sector-rail" class="sector-rail__list"></div>
@@ -68,22 +68,12 @@
           <label class="sector-mobile">Sektör
             <select id="sector-select"></select>
           </label>
-          <label>Şirket büyüklüğü
-            <select id="company-size">
-              <option value="kucuk">1–50</option>
-              <option value="orta" selected>51–250</option>
-              <option value="buyuk">251+</option>
-            </select>
+          <label class="department-mobile">Departman
+            <select id="department-select"></select>
           </label>
-          <label>Veri olgunluğu
-            <select id="data-maturity">
-              <option value="yok">Yok / dağınık</option>
-              <option value="orta" selected>Kısmi</option>
-              <option value="hazir">Hazır</option>
-            </select>
-          </label>
-          <button class="btn btn--solid" id="scan" type="button">Üç fırsatı tara</button>
         </div>
+        <div class="agent__tabs" id="department-tabs" role="tablist" aria-label="Departmanlar" hidden></div>
+        <p class="mono agent__legend">SAHA: CV’deki gerçek iş · UYGULAMA: çalışan araç · ÖRNEK: pilot fikri</p>
         <div id="agent-output" class="agent__output" aria-live="polite"></div>
       </div>
     </section>
@@ -92,7 +82,7 @@
       <div class="wrap">
         <div class="block__head">
           <div class="label">SEKTÖRLER / 16</div>
-          <div><h2>Tüm sektörler.</h2><p>Her satır bir pilot proje. “Bu sektörle başla” seçimi ajana taşır.</p></div>
+          <div><h2>Tüm sektörler.</h2><p>Her satır bir sektör; departman ve iş kayıtlarını açar.</p></div>
         </div>
         <div id="sector-list" class="sector-list"></div>
         <noscript><p>Liste için JavaScript gerekir. Doğrudan sektör verisi: <a href="data/sectors.json">data/sectors.json</a>.</p></noscript>
@@ -102,8 +92,8 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <span>Hüseyin Karaoğlu · Sektör Ajanı</span>
-      <span>2026 · kural tabanlı demo</span>
+      <span>Hüseyin Karaoğlu · Sektör dosyaları</span>
+      <span>2026 · saha / uygulama / örnek</span>
     </div>
   </footer>
 
