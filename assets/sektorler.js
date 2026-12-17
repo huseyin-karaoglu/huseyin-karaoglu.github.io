@@ -147,6 +147,12 @@
       works.append(card);
     });
     output.append(works);
+    if (!reduce && output.animate) {
+      output.animate(
+        [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+        { duration: 180, easing: "ease-out" }
+      );
+    }
   };
 
   const selectDepartment = (slug, updateHash = true) => {
