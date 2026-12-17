@@ -35,7 +35,7 @@ Hareket katmanı bağımsız: JS kapalıysa içerik görünür kalır, yalnız g
 ## Yerel önizleme
 
 ```bash
-python3 -m http.server 8099 --directory /home/hk/github-profile/site
+python3 -m http.server 8099 --directory /home/hk/projects/site-portfolio
 # http://127.0.0.1:8099/
 ```
 
