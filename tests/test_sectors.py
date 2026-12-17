@@ -96,7 +96,7 @@ class TestSectors(unittest.TestCase):
             "005 / Sistemler", "006 / Vitrin", "007 / Sorular", "008 / İletişim",
             "009 / Sektörler",
         )
-        for page in ("index.html", "sektorler.html"):
+        for page in ("index.html", "sektorler.html", "404.html"):
             html = (ROOT / page).read_text(encoding="utf-8")
             for needle in ('id="site-nav"', 'id="menu-toggle"', 'aria-controls="site-nav"'):
                 self.assertIn(needle, html, page)

@@ -44,14 +44,14 @@
     close();
   });
 
-  fetch("data/sectors.json")
+  fetch("/data/sectors.json")
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
     .then((sectors) => {
       const onSectorPage = location.pathname.endsWith("sektorler.html");
-      const prefix = onSectorPage ? "" : "sektorler.html";
+      const prefix = onSectorPage ? "" : (location.pathname === "/" ? "sektorler.html" : "/sektorler.html");
       const fragment = document.createDocumentFragment();
       sectors.forEach((sector) => {
         const item = document.createElement("li");
