@@ -76,5 +76,12 @@ class TestSectors(unittest.TestCase):
             self.assertIn(name, html)
 
 
+    def test_project_files(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="project"'), 10)
+        for anchor in ("p-kmo", "p-ica", "p-cok", "p-goi", "p-ano", "p-iga", "p-avrasya", "p-ado", "p-kgm", "p-bakad"):
+            self.assertIn(f'id="{anchor}"', html)
+
+
 if __name__ == "__main__":
     unittest.main()

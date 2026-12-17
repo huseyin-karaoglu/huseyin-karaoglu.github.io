@@ -12,7 +12,7 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Statik sayfalar + ve
 
 | Yol | İçerik |
 |---|---|
-| `index.html` | Tek sayfa: hero, 001 işler, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 vitrin, 007 sorular, 008 iletişim |
+| `index.html` | Tek sayfa: hero, 001 işler, 001B proje dosyaları, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 vitrin, 007 sorular, 008 iletişim |
 | `sektorler.html` | 16 sektör listesi + Sektör Ajanı (rail, 3 fırsat, 2 haftalık brief) |
 | `data/sectors.json` | 16 sektör ve pilot proje brief'i; menü ve uygulamanın tek veri kaynağı |
 | `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
