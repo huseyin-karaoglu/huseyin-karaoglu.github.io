@@ -153,6 +153,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* --------------------------------------------------------------- proof */
 .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.proof__col { min-width: 0; }
 .proof__col h3 { margin: 0 0 .8rem; font-size: 1.1rem; font-weight: 500; }
 .proof ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .proof li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
@@ -340,7 +341,7 @@ table.data td:last-child { color: var(--muted); }
 }
 .sector-menu__list a:hover { color: var(--black); }
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .nav > a { display: none; }
   .nav__item--menu { margin-left: auto; }
 }
