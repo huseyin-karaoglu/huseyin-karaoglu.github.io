@@ -35,9 +35,9 @@ Yeşil/amber/petrol/kil denemeleri bu sürümde kaldırıldı.
 
 ## Düzen
 - Maks. 1280px; yatay boşluk `clamp(1.25rem, 5vw, 5rem)`; blok arası 64–128px
-- Hero: solda başlık + iki paragraf, sağda siyah "Kayıt / 2026" paneli (20+ / 7 / 50)
+- Hero: solda başlık + iki paragraf, sağda siyah "Kayıt / 2026" paneli (20+ / 7 / 50); panelde monokrom Three.js saha ağı, reduced motion'da statik
 - Numaralı bloklar: `001 / İşler`, `001B / Proje dosyaları`, `002 / Yöntem`, `003 / Yıllar`, `004 / Kanıt`,
-  `005 / Laboratuvar`, `006 / Vitrin`, `007 / Sorular`, `008 / İletişim`
+  `005 / Sistemler`, `006 / Vitrin`, `007 / Sorular`, `008 / İletişim`
 - Ritim: açık → koyu → açık → dim → açık → açık → açık → koyu
 - Vitrin: iki sütun, 16:10 gerçek ekran görüntüleri; her kutu canlı sayfaya gider
 - Kanıt bloğunda gerçek terminal çıktısı (`node tests/selftest.mjs`) monospace kutuda
@@ -45,7 +45,7 @@ Yeşil/amber/petrol/kil denemeleri bu sürümde kaldırıldı.
 - Sektör sayfası: 260 px rail + departman sekmeleri; sektör → departman → iş kayıtları, `saha / uygulama / örnek` etiketleri
 - Proje dosyaları: 210 px başlık + gövde; 10 proje, her biri kamuya açık kaynak bağlantılı
 - İşler ve deneyim **satır** düzeninde: mono numara solda, içerik sağda, 1px çizgi
-- Süsleme yok: gölge, yuvarlak köşe, gradyan, cam efekti, ikon seti yok
+- Süsleme yok: gölge, yuvarlak köşe, gradyan, cam efekti, ikon seti yok. Tek istisna: hero sağ paneldeki monokrom Three.js saha ağı.
 
 ## Yasaklar (AI slop listesi)
 Mor/mavi gradyan · cam efekti · iç içe kart · "typing" animasyonu · ziyaretçi sayacı ·

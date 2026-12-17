@@ -12,7 +12,7 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Statik sayfalar + ve
 
 | Yol | İçerik |
 |---|---|
-| `index.html` | Tek sayfa: hero, 001 işler, 001B proje dosyaları, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 vitrin, 007 sorular, 008 iletişim |
+| `index.html` | Tek sayfa: hero, 001 işler, 001B proje dosyaları, 002 yöntem, 003 yıllar, 004 kanıt, 005 sistemler, 006 vitrin, 007 sorular, 008 iletişim |
 | `sektorler.html` | 16 sektör, departmanlar ve iş kayıtları (rail, sekmeler) |
 | `data/sectors.json` | 16 sektör, 34 departman, 52 iş kaydı; menü ve uygulamanın tek veri kaynağı |
 | `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
@@ -21,6 +21,8 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Statik sayfalar + ve
 | `assets/sektor-menu.js` | Sektör menüsünü JSON'dan doldurur; Escape/dış tık kapatır |
 | `assets/sektorler.js` | Sektör seçimi, departman sekmeleri, iş listesi, hash yönlendirme |
 | `assets/sektorler.css` | Sektör sayfası, departman sekmeleri ve iş kayıtları stilleri |
+| `assets/hero3d.js` | Hero sağ panelde monokrom Three.js saha ağı; azaltılmış harekette statik |
+| `assets/vendor/three.module.min.js` | Three.js 0.160.0 (MIT) |
 | `tests/test_sectors.py` | JSON sözleşmesi, menü ve sayfa iskeleti testleri |
 | `tests/browser_check.mjs` | Playwright: menü, sektör, departman, iş, mobil taşma |
 | `assets/og.png` | 1200×630 sosyal önizleme (`../tools/make_og.py`, Geist) |
@@ -46,6 +48,7 @@ python3 -m http.server 8099 --directory /home/hk/github-profile/site
 5. Sektör menüsü 16 link; `sektorler.html` 16 sektör, departman sekmeleri ve iş kayıtları üretiyor
 6. `npm test` ve `CHROME_PATH=… npm run test:ui` geçiyor
 7. OG görseli 1200×630, metin taşması yok; `404.html` 404 döndürür
+8. Hero 3D canvas görünür; `prefers-reduced-motion` altında statik, konsol hatası yok
 
 ## Yayın
 

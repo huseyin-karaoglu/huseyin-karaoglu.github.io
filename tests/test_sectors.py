@@ -78,6 +78,18 @@ class TestSectors(unittest.TestCase):
         for old in ('id="scan"', 'id="company-size"', 'id="data-maturity"'):
             self.assertNotIn(old, html)
 
+    def test_index_navigation_and_3d(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for needle in (
+            'id="hero-net"',
+            "assets/hero3d.js",
+            'href="#lab">005 / Sistemler',
+            'id="lab"',
+        ):
+            self.assertIn(needle, html)
+        self.assertNotIn("005 / Laboratuvar", html)
+        self.assertNotIn("Sektör Ajanı", html)
+
     def test_index_has_project_registry(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(html.count('class="row"'), 7)
