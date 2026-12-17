@@ -13,16 +13,16 @@ Hüseyin Karaoğlu — kişisel portfolyo ve kanıt sicili. Statik sayfalar + ve
 | Yol | İçerik |
 |---|---|
 | `index.html` | Tek sayfa: hero, 001 işler, 001B proje dosyaları, 002 yöntem, 003 yıllar, 004 kanıt, 005 laboratuvar, 006 vitrin, 007 sorular, 008 iletişim |
-| `sektorler.html` | 16 sektör listesi + Sektör Ajanı (rail, 3 fırsat, 2 haftalık brief) |
-| `data/sectors.json` | 16 sektör ve pilot proje brief'i; menü ve uygulamanın tek veri kaynağı |
+| `sektorler.html` | 16 sektör, departmanlar ve iş kayıtları (rail, sekmeler) |
+| `data/sectors.json` | 16 sektör, 34 departman, 52 iş kaydı; menü ve uygulamanın tek veri kaynağı |
 | `404.html` | GitHub Pages 404 (mutlak `/assets/` yolları) |
 | `assets/styles.css` | Token'lar, tipografi, blok ritmi, menü, responsive, baskı |
 | `assets/app.js` | Scroll reveal, sayaç, SSS geçişi; azaltılmış harekette susar |
 | `assets/sektor-menu.js` | Sektör menüsünü JSON'dan doldurur; Escape/dış tık kapatır |
-| `assets/sektorler.js` | Sektör seçimi, fırsat kuyruğu, brief, yazdır/kopyala |
-| `assets/sektorler.css` | Sektör sayfası ve ajan paneli stilleri |
+| `assets/sektorler.js` | Sektör seçimi, departman sekmeleri, iş listesi, hash yönlendirme |
+| `assets/sektorler.css` | Sektör sayfası, departman sekmeleri ve iş kayıtları stilleri |
 | `tests/test_sectors.py` | JSON sözleşmesi, menü ve sayfa iskeleti testleri |
-| `tests/browser_check.mjs` | Playwright: menü, sektör, kuyruk, brief, mobil taşma |
+| `tests/browser_check.mjs` | Playwright: menü, sektör, departman, iş, mobil taşma |
 | `assets/og.png` | 1200×630 sosyal önizleme (`../tools/make_og.py`, Geist) |
 | `assets/showcase/*.jpg` | Vitrin: altı canlı sayfanın 16:10 ekran görüntüsü (900×563) |
 | `assets/HK_CV_2026_TR.pdf` | CV (indirilebilir) |
@@ -43,7 +43,7 @@ python3 -m http.server 8099 --directory /home/hk/github-profile/site
 2. Hero yüksekliği ≤ 900px (1440), ≤ 800px (1024); h1 2–4 satır
 3. `curl -sS -o /dev/null -w '%{http_code}'` → `200`
 4. Yedi vaka satırı, 14 satırlık proje sicili, 10 proje dosyası, 004 kanıt tablosu ve iki depo bağlantısı canlı HTML'de var
-5. Sektör menüsü 16 link; `sektorler.html` 16 satır, 3 fırsat ve brief üretiyor
+5. Sektör menüsü 16 link; `sektorler.html` 16 sektör, departman sekmeleri ve iş kayıtları üretiyor
 6. `npm test` ve `CHROME_PATH=… npm run test:ui` geçiyor
 7. OG görseli 1200×630, metin taşması yok; `404.html` 404 döndürür
 

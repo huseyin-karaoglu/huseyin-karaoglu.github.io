@@ -5,13 +5,16 @@
   const label = document.querySelector("#agent-label");
   const title = document.querySelector("#agent-title");
   const controls = document.querySelector("#agent-controls");
+  const tabs = document.querySelector("#department-tabs");
   const output = document.querySelector("#agent-output");
-  const scan = document.querySelector("#scan");
   const sectorSelect = document.querySelector("#sector-select");
-  if (!rail || !list || !agent || !label || !title || !controls || !output || !scan) return;
+  const departmentSelect = document.querySelector("#department-select");
+  const meta = document.querySelector("#sector-meta");
+  if (!rail || !list || !agent || !label || !title || !controls || !tabs || !output) return;
 
-  const state = { sectors: [], selected: null, queue: [] };
+  const state = { sectors: [], selected: null, department: null };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const KIND = { saha: "SAHA", uygulama: "UYGULAMA", ornek: "ÖRNEK" };
 
   const el = (tag, props = {}, text) => {
     const node = document.createElement(tag);
@@ -20,13 +23,19 @@
     return node;
   };
 
-  const setHash = (slug) => {
-    history.replaceState(null, "", `#${slug}`);
+  const setHash = (sector, department) => {
+    const hash = department ? `${sector.slug}/${department.slug}` : sector.slug;
+    history.replaceState(null, "", `#${hash}`);
   };
 
   const renderRail = () => {
     const fragment = document.createDocumentFragment();
+    let group = "";
     state.sectors.forEach((sector) => {
+      if (sector.group !== group) {
+        group = sector.group;
+        fragment.append(el("p", { className: "rail__group mono" }, group));
+      }
       const button = el("button", { type: "button" }, sector.name);
       button.dataset.slug = sector.slug;
       button.setAttribute("aria-pressed", String(state.selected?.slug === sector.slug));
@@ -36,15 +45,27 @@
     rail.replaceChildren(fragment);
   };
 
-  const renderSelect = () => {
+  const renderSectorSelect = () => {
     if (!sectorSelect) return;
     const fragment = document.createDocumentFragment();
     state.sectors.forEach((sector) => {
-      const option = el("option", { value: sector.slug }, sector.name);
-      fragment.append(option);
+      fragment.append(el("option", { value: sector.slug }, sector.name));
     });
     sectorSelect.replaceChildren(fragment);
+    if (state.selected) sectorSelect.value = state.selected.slug;
   };
+
+  const renderDepartmentSelect = () => {
+    if (!departmentSelect) return;
+    const fragment = document.createDocumentFragment();
+    (state.selected?.departments || []).forEach((department) => {
+      fragment.append(el("option", { value: department.slug }, department.name));
+    });
+    departmentSelect.replaceChildren(fragment);
+    if (state.department) departmentSelect.value = state.department.slug;
+  };
+
+  const workCount = (sector) => sector.departments.reduce((total, department) => total + department.works.length, 0);
 
   const renderList = () => {
     const fragment = document.createDocumentFragment();
@@ -55,11 +76,11 @@
       const body = el("div");
       body.append(
         el("h3", {}, sector.name),
-        el("p", {}, `${sector.project.title} — ${sector.line}`)
+        el("p", {}, `${sector.departments.length} departman · ${workCount(sector)} iş kaydı — ${sector.departments.map((department) => department.name).join(" · ")}`)
       );
       row.append(body);
 
-      const link = el("a", { href: `#${sector.slug}` }, "Bu sektörle başla →");
+      const link = el("a", { href: `#${sector.slug}` }, "Sektörü aç →");
       link.addEventListener("click", (event) => {
         event.preventDefault();
         selectSector(sector.slug);
@@ -71,137 +92,104 @@
     list.replaceChildren(fragment);
   };
 
-  const renderAgent = () => {
+  const renderTabs = () => {
     const sector = state.selected;
     if (!sector) return;
-    label.textContent = `SEKTÖR / ${sector.name}`;
-    title.textContent = sector.project.title;
-    controls.hidden = false;
+    const fragment = document.createDocumentFragment();
+    sector.departments.forEach((department) => {
+      const button = el("button", { type: "button", className: "agent__tab", role: "tab" }, department.name);
+      button.setAttribute("aria-selected", String(state.department?.slug === department.slug));
+      button.append(el("span", { className: "agent__tab-count" }, String(department.works.length)));
+      button.addEventListener("click", () => selectDepartment(department.slug));
+      fragment.append(button);
+    });
+    tabs.replaceChildren(fragment);
+  };
+
+  const renderDepartment = () => {
+    const sector = state.selected;
+    const department = state.department;
+    if (!sector || !department) return;
     output.replaceChildren(el("p", { className: "agent__intro" }, sector.line));
-    scan.disabled = false;
-    scan.textContent = "Üç fırsatı tara";
-  };
 
-  const renderQueue = () => {
-    output.replaceChildren(el("p", { className: "mono" }, "3 FIRSAT · birini seç"));
-    const queue = el("div", { className: "queue" });
-    state.queue.forEach((sector, index) => {
-      const item = el("article", { className: "queue__item" });
-      item.append(
-        el("p", { className: "mono" }, `0${index + 1} / ${sector.group}`),
-        el("h3", {}, sector.project.title),
-        el("p", {}, `${sector.name} — ${sector.project.problem}`)
+    const head = el("div", { className: "dept" });
+    head.append(
+      el("p", { className: "mono" }, `DEPARTMAN / ${sector.group}`),
+      el("h3", {}, department.name),
+      el("p", {}, department.summary)
+    );
+    output.append(head);
+
+    const works = el("div", { className: "work-list" });
+    department.works.forEach((work) => {
+      const card = el("article", { className: `work work--${work.kind}` });
+      const top = el("div", { className: "work__top" });
+      top.append(
+        el("span", { className: "work__kind" }, KIND[work.kind] || work.kind),
+        el("h4", {}, work.title)
       );
-      const button = el("button", { type: "button", className: "btn btn--ghost" }, "Bu fırsatı brief'e çevir");
-      button.addEventListener("click", () => renderBrief(sector));
-      item.append(button);
-      queue.append(item);
+      card.append(top, el("p", { className: "work__summary" }, work.summary));
+
+      if (work.detail) {
+        const details = el("details", { className: "work__details" });
+        details.append(el("summary", {}, "Detay"), el("p", {}, work.detail));
+        card.append(details);
+      }
+
+      const meta = el("p", { className: "work__meta" });
+      if (work.evidence) meta.append(el("span", {}, work.evidence));
+      if (work.link) {
+        const link = el("a", { href: work.link, rel: "noopener" }, "Bağlantı →");
+        meta.append(link);
+      }
+      if (meta.childElementCount) card.append(meta);
+      works.append(card);
     });
-    output.append(queue);
+    output.append(works);
   };
 
-  const scanSector = () => {
+  const selectDepartment = (slug, updateHash = true) => {
     const sector = state.selected;
     if (!sector) return;
-    scan.disabled = true;
-    output.replaceChildren(el("p", { className: "mono" }, "TARANIYOR · sektör verisi · benzer örüntüler"));
-    const delay = reduce ? 0 : 650;
-
-    window.setTimeout(() => {
-      const same = state.sectors.filter((item) => item.slug !== sector.slug && item.pattern === sector.pattern);
-      const fill = state.sectors.filter((item) => item.slug !== sector.slug && item.pattern !== sector.pattern);
-      state.queue = [sector, ...same, ...fill].slice(0, 3);
-      renderQueue();
-      scan.disabled = false;
-      scan.textContent = "Yeniden tara";
-    }, delay);
+    const department = sector.departments.find((item) => item.slug === slug) || sector.departments[0];
+    if (!department) return;
+    state.department = department;
+    if (updateHash) setHash(sector, department);
+    if (departmentSelect) departmentSelect.value = department.slug;
+    renderTabs();
+    renderDepartment();
   };
 
-  const renderBrief = (sector) => {
-    const size = document.querySelector("#company-size")?.value || "orta";
-    const maturity = document.querySelector("#data-maturity")?.value || "orta";
-    const project = sector.project;
-    const phases = [
-      ["Gün 1–3", "Veri envanteri ve baseline", maturity === "hazir"
-        ? "Mevcut veri setini dondur, tek metrik baseline çıkar."
-        : "Hangi veri var, hangi alan eksik; manuel baseline çıkar."],
-      ["Gün 4–7", "MVP modeli", size === "buyuk"
-        ? "Tek hat veya şube yerine iki lokasyonda pilot."
-        : "Tek lokasyonda dar kapsam."],
-      ["Gün 8–11", "Saha doğrulaması", "Model çıktısını saha ekibiyle karşılaştır; yanlış alarmı say."],
-      ["Gün 12–14", "KPI ve karar", `${project.kpi} Ölçülen değerle devam/durdur kararı.`]
-    ];
-
-    label.textContent = `BRIEF / ${sector.name}`;
-    title.textContent = project.title;
-    output.replaceChildren();
-    const brief = el("article", { className: "brief" });
-    brief.append(
-      el("p", { className: "mono" }, "PILOT BRIEF · 2 HAFTA"),
-      el("h3", {}, project.title),
-      el("p", { className: "brief__meta" }, `Etki ${project.impact}/5 · Efor ${project.effort}/5 · ${size} · veri: ${maturity}`),
-      el("h3", {}, "Problem"),
-      el("p", {}, project.problem),
-      el("h3", {}, "Yaklaşım"),
-      el("p", {}, project.approach),
-      el("h3", {}, "Veri"),
-      el("p", {}, project.data),
-      el("h3", {}, "2 haftalık pilot")
-    );
-
-    const ol = el("ol");
-    phases.forEach(([day, heading, body]) => {
-      const item = el("li");
-      item.append(el("strong", {}, `${day} — ${heading}: `), document.createTextNode(body));
-      ol.append(item);
-    });
-
-    brief.append(
-      ol,
-      el("h3", {}, "KPI"),
-      el("p", {}, project.kpi),
-      el("h3", {}, "Guardrail"),
-      el("p", {}, project.guardrail),
-      el("h3", {}, "Risk"),
-      el("p", {}, project.risk),
-      el("h3", {}, "Stack"),
-      el("p", {}, project.stack)
-    );
-
-    const actions = el("div", { className: "brief__actions" });
-    const print = el("button", { type: "button", className: "btn btn--solid" }, "Yazdır / PDF");
-    print.addEventListener("click", () => window.print());
-    const copy = el("button", { type: "button", className: "btn btn--ghost" }, "Bağlantıyı kopyala");
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(location.href);
-        copy.textContent = "Kopyalandı";
-      } catch {
-        copy.textContent = "Kopyalanamadı";
-      }
-    });
-    actions.append(print, copy);
-    brief.append(actions);
-    output.append(brief);
-  };
-
-  const selectSector = (slug) => {
+  const selectSector = (slug, departmentSlug) => {
     const sector = state.sectors.find((item) => item.slug === slug) || state.sectors[0];
     if (!sector) return;
+    const department = sector.departments.find((item) => item.slug === departmentSlug) || sector.departments[0];
     state.selected = sector;
-    state.queue = [];
-    setHash(sector.slug);
+    state.department = department || null;
+    if (department) setHash(sector, department);
     if (sectorSelect) sectorSelect.value = sector.slug;
     renderRail();
-    renderAgent();
+    renderDepartmentSelect();
+    label.textContent = `SEKTÖR / ${sector.group}`;
+    title.textContent = sector.name;
+    controls.hidden = false;
+    tabs.hidden = false;
+    renderTabs();
+    renderDepartment();
   };
 
-  scan.addEventListener("click", scanSector);
+  const readHash = () => {
+    const [sectorSlug, departmentSlug] = location.hash.slice(1).split("/");
+    return { sectorSlug, departmentSlug };
+  };
+
   sectorSelect?.addEventListener("change", (event) => selectSector(event.target.value));
+  departmentSelect?.addEventListener("change", (event) => selectDepartment(event.target.value));
 
   window.addEventListener("hashchange", () => {
-    const slug = location.hash.slice(1);
-    if (slug && slug !== state.selected?.slug) selectSector(slug);
+    const { sectorSlug, departmentSlug } = readHash();
+    if (sectorSlug && sectorSlug !== state.selected?.slug) selectSector(sectorSlug, departmentSlug);
+    else if (departmentSlug && departmentSlug !== state.department?.slug) selectDepartment(departmentSlug, false);
   });
 
   fetch("data/sectors.json")
@@ -211,10 +199,16 @@
     })
     .then((sectors) => {
       state.sectors = sectors;
+      if (meta) {
+        const departments = sectors.reduce((total, sector) => total + sector.departments.length, 0);
+        const works = sectors.reduce((total, sector) => total + workCount(sector), 0);
+        meta.textContent = `${sectors.length} sektör · ${departments} departman · ${works} iş kaydı`;
+      }
+      renderSectorSelect();
+      renderRail();
       renderList();
-      renderSelect();
-      const initial = location.hash.slice(1);
-      selectSector(initial || sectors[0].slug);
+      const { sectorSlug, departmentSlug } = readHash();
+      selectSector(sectorSlug || sectors[0].slug, departmentSlug);
     })
     .catch(() => {
       rail.replaceChildren(el("p", {}, "Sektör verisi yüklenemedi."));

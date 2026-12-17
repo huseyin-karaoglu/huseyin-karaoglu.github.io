@@ -3,320 +3,787 @@
     "slug": "veri-merkezi",
     "name": "Veri merkezi ve kritik tesis",
     "group": "Altyapı",
-    "pattern": "anomaly",
     "line": "Soğutma arızasını sıcaklık yükselmeden yakala.",
-    "project": {
-      "title": "Soğutma arıza erken uyarı",
-      "problem": "BMS alarmları eşik tabanlı; arıza görünür olduğunda sıcaklık çoktan yükselmiş oluyor.",
-      "approach": "Sensör serilerinden 15-60 dakika önce sapma öğrenen anomaly modeli; alarm yorgunluğunu azaltan tek eşik.",
-      "data": "BMS geçmişi (sıcaklık, nem, basınç, vana) ve iş emri kayıtları.",
-      "mvp": "Tek salonda 30 günlük geçmişle baseline; günlük 10 alarmdan 3'ünü önceliklendirme.",
-      "kpi": "Önceden yakalanan arıza oranı, yanlış alarm/gün ve MTTR.",
-      "guardrail": "Kritik alarm eşiği otomatik değişmez; saha onayı gerekir.",
-      "risk": "Etiketli arıza azlığı ve BMS veri kalitesi.",
-      "stack": "Python, pandas, scikit-learn, Grafana",
-      "impact": 5,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "saha-ve-bolge",
+        "name": "Saha ve bölge veri merkezleri",
+        "summary": "AKM/FKM, kesintisiz güç, ağ ve yazılım.",
+        "works": [
+          {
+            "slug": "akm-fkm-veri-merkezi",
+            "title": "AKM/FKM saha ve bölge veri merkezleri",
+            "kind": "saha",
+            "summary": "Saha ve bölge veri merkezlerinde IT, ağ ve yazılım kurulumu.",
+            "detail": "Kesintisiz güç, SCADA/BMS, yedeklilik ve saha kabulü.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "kritik-tesis-altyapisi",
+            "title": "Kritik tesis ağı ve güvenlik",
+            "kind": "saha",
+            "summary": "Hastane, otel, fabrika ve AVM ölçeğinde ağ, güvenlik, CCTV ve HVAC.",
+            "detail": "Kurulum, izleme ve işletme.",
+            "evidence": "CV · 2016–2018"
+          }
+        ]
+      },
+      {
+        "slug": "test-kabul",
+        "name": "Test ve kabul",
+        "summary": "FAT/SAT, saha testi ve devreye alma.",
+        "works": [
+          {
+            "slug": "fat-sat-devreye-alma",
+            "title": "FAT/SAT ve devreye alma",
+            "kind": "saha",
+            "summary": "Test senaryosu, kabul kriteri, saha testi ve devreye alma.",
+            "detail": "Kabul kaydı ve geri dönüş planı.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "7-24-saha-ariza",
+            "title": "7/24 saha ve arıza yönetimi",
+            "kind": "saha",
+            "summary": "Saha ve bölge veri merkezlerinde arıza, bakım ve izleme.",
+            "detail": "Uzaktan izleme ve log takibi.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "dc-field-kit",
+            "title": "dc-field-kit",
+            "kind": "uygulama",
+            "summary": "50 saha kontrol listesi; veri merkezi kabulü için çalıştırılabilir kontrol dosyası.",
+            "detail": "Saha kontrol listesi ve 400 adım; canlı sayfa.",
+            "evidence": "Canlı uygulama",
+            "link": "https://huseyin-karaoglu.github.io/dc-field-kit/"
+          },
+          {
+            "slug": "mini-lab",
+            "title": "mini-lab",
+            "kind": "uygulama",
+            "summary": "50 çalışan mini araç; ağ, enerji ve operasyon testleri.",
+            "detail": "50/50 öz-test; canlı sayfa.",
+            "evidence": "Canlı uygulama",
+            "link": "https://huseyin-karaoglu.github.io/mini-lab/"
+          }
+        ]
+      },
+      {
+        "slug": "izleme",
+        "name": "İzleme ve arıza",
+        "summary": "Sensör, alarm ve erken uyarı.",
+        "works": [
+          {
+            "slug": "sogutma-ariza-erken-uyari",
+            "title": "Soğutma arıza erken uyarı",
+            "kind": "ornek",
+            "summary": "BMS alarmları eşik tabanlı; arıza görünür olduğunda sıcaklık çoktan yükselmiş oluyor.",
+            "detail": "Yaklaşım: Sensör serilerinden 15-60 dakika önce sapma öğrenen anomaly modeli; alarm yorgunluğunu azaltan tek eşik. Veri: BMS geçmişi (sıcaklık, nem, basınç, vana) ve iş emri kayıtları. MVP: Tek salonda 30 günlük geçmişle baseline; günlük 10 alarmdan 3'ünü önceliklendirme. KPI: Önceden yakalanan arıza oranı, yanlış alarm/gün ve MTTR. Guardrail: Kritik alarm eşiği otomatik değişmez; saha onayı gerekir. Risk: Etiketli arıza azlığı ve BMS veri kalitesi. Stack: Python, pandas, scikit-learn, Grafana",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "enerji",
     "name": "Enerji ve kamu hizmetleri",
     "group": "Altyapı",
-    "pattern": "forecast",
     "line": "Şebeke yükünü hava ve tatille birlikte tahmin et.",
-    "project": {
-      "title": "Şebeke yük tahmini",
-      "problem": "Gün öncesi yük tahmini hava ve tatil etkilerini kaçırıyor; dengeleme maliyeti büyüyor.",
-      "approach": "Hava durumu, takvim ve geçmiş tüketimle saatlik tahmin; belirsizlik aralığı da üretilir.",
-      "data": "SCADA yük ölçümleri, hava durumu, tatil takvimi ve bakım kayıtları.",
-      "mvp": "Bir fiderde 14 günlük backtest; gün öncesi tahminle gerçekleşen yükü karşılaştırma.",
-      "kpi": "MAPE, pik saat hatası ve dengeleme sapması.",
-      "guardrail": "Tahmin operatöre öneri olarak gider; otomatik santral emri üretmez.",
-      "risk": "Veri boşlukları ve ani sanayi yükleri.",
-      "stack": "Python, LightGBM, Prophet, FastAPI",
-      "impact": 5,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "saha",
+        "name": "Saha ve kritik güç",
+        "summary": "Kesintisiz güç ve enerji altyapısı.",
+        "works": [
+          {
+            "slug": "kesintisiz-guc",
+            "title": "Kesintisiz güç ve enerji altyapısı",
+            "kind": "saha",
+            "summary": "Kritik tesislerde kesintisiz güç ve enerji altyapısı.",
+            "detail": "Kurulum, izleme ve yedeklilik.",
+            "evidence": "CV · 2016–2018"
+          },
+          {
+            "slug": "enerji-izleme",
+            "title": "Enerji izleme ve arıza",
+            "kind": "saha",
+            "summary": "Enerji altyapısının izlenmesi ve arıza yönetimi.",
+            "detail": "Saha kaydı ve bakım.",
+            "evidence": "CV · 2016–2018"
+          },
+          {
+            "slug": "dc-energy-kit",
+            "title": "dc-energy-kit",
+            "kind": "uygulama",
+            "summary": "PUE/WUE/REF/ERF raporu; enerji verimliliği kontrolü.",
+            "detail": "7 birim testi; canlı sayfa.",
+            "evidence": "Canlı uygulama",
+            "link": "https://huseyin-karaoglu.github.io/dc-energy-kit/"
+          }
+        ]
+      },
+      {
+        "slug": "operasyon",
+        "name": "Operasyon ve tahmin",
+        "summary": "Yük, bakım ve dengeleme.",
+        "works": [
+          {
+            "slug": "sebeke-yuk-tahmini",
+            "title": "Şebeke yük tahmini",
+            "kind": "ornek",
+            "summary": "Gün öncesi yük tahmini hava ve tatil etkilerini kaçırıyor; dengeleme maliyeti büyüyor.",
+            "detail": "Yaklaşım: Hava durumu, takvim ve geçmiş tüketimle saatlik tahmin; belirsizlik aralığı da üretilir. Veri: SCADA yük ölçümleri, hava durumu, tatil takvimi ve bakım kayıtları. MVP: Bir fiderde 14 günlük backtest; gün öncesi tahminle gerçekleşen yükü karşılaştırma. KPI: MAPE, pik saat hatası ve dengeleme sapması. Guardrail: Tahmin operatöre öneri olarak gider; otomatik santral emri üretmez. Risk: Veri boşlukları ve ani sanayi yükleri. Stack: Python, LightGBM, Prophet, FastAPI",
+            "evidence": "Örnek / pilot"
+          },
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir fiderde 14 günlük backtest; gün öncesi tahminle gerçekleşen yükü karşılaştırma.",
+            "detail": "KPI: MAPE, pik saat hatası ve dengeleme sapması. Guardrail: Tahmin operatöre öneri olarak gider; otomatik santral emri üretmez. Risk: Veri boşlukları ve ani sanayi yükleri.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "uretim",
     "name": "Üretim ve sanayi",
     "group": "Sanayi",
-    "pattern": "anomaly",
     "line": "Duruşun kök nedenini vardiya bitmeden bul.",
-    "project": {
-      "title": "Hat duruşu kök nedeni",
-      "problem": "Duruşlar vardiya notunda kalıyor; aynı kök neden her seferinde yeniden aranıyor.",
-      "approach": "MES ve PLC alarmlarını olay örüntülerine çevirip en olası kök nedeni sıralayan sınıflandırıcı.",
-      "data": "MES üretim kaydı, PLC alarmları, bakım iş emirleri ve vardiya notları.",
-      "mvp": "Tek hatta 90 günlük log; ilk üç kök neden önerisi.",
-      "kpi": "İlk üçte doğru kök neden ve tekrar duruş süresi.",
-      "guardrail": "Bakım emri otomatik açılmaz; usta onayı gerekir.",
-      "risk": "Etiket kalitesi ve vardiya notlarının dağınıklığı.",
-      "stack": "Python, scikit-learn, SQL, Grafana",
-      "impact": 4,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "hat",
+        "name": "Üretim hattı",
+        "summary": "Duruş, alarm ve vardiya.",
+        "works": [
+          {
+            "slug": "hat-durusu-kok-nedeni",
+            "title": "Hat duruşu kök nedeni",
+            "kind": "ornek",
+            "summary": "Duruşlar vardiya notunda kalıyor; aynı kök neden her seferinde yeniden aranıyor.",
+            "detail": "Yaklaşım: MES ve PLC alarmlarını olay örüntülerine çevirip en olası kök nedeni sıralayan sınıflandırıcı. Veri: MES üretim kaydı, PLC alarmları, bakım iş emirleri ve vardiya notları. MVP: Tek hatta 90 günlük log; ilk üç kök neden önerisi. KPI: İlk üçte doğru kök neden ve tekrar duruş süresi. Guardrail: Bakım emri otomatik açılmaz; usta onayı gerekir. Risk: Etiket kalitesi ve vardiya notlarının dağınıklığı. Stack: Python, scikit-learn, SQL, Grafana",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "bakim",
+        "name": "Bakım ve kalite",
+        "summary": "İş emri, kök neden ve ölçüm.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Tek hatta 90 günlük log; ilk üç kök neden önerisi.",
+            "detail": "KPI: İlk üçte doğru kök neden ve tekrar duruş süresi. Guardrail: Bakım emri otomatik açılmaz; usta onayı gerekir. Risk: Etiket kalitesi ve vardiya notlarının dağınıklığı.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "lojistik",
     "name": "Lojistik ve ulaşım",
     "group": "Sanayi",
-    "pattern": "forecast",
     "line": "Gecikmeyi kargo yola çıkmadan söyle.",
-    "project": {
-      "title": "Teslim gecikmesi tahmini",
-      "problem": "Gecikme kargo çıktıktan sonra söyleniyor; müşteri boşuna bekliyor.",
-      "approach": "Rota, hava, gümrük ve geçmiş performanstan sevkiyat risk skoru.",
-      "data": "TMS sevkiyat kaydı, GPS, gümrük durumu ve hava verisi.",
-      "mvp": "Bir koridorda 30 günlük skor; yüksek riskli sevkiyat listesi.",
-      "kpi": "Gecikmeyi 24 saat önce yakalama ve boş kuyruk oranı.",
-      "guardrail": "Müşteriye otomatik taahhüt gönderilmez; operasyon onayı.",
-      "risk": "Gümrük verisi gecikmeli; SLA'lar müşteriye göre değişiyor.",
-      "stack": "Python, LightGBM, Power BI",
-      "impact": 4,
-      "effort": 2
-    }
+    "departments": [
+      {
+        "slug": "sevkiyat",
+        "name": "Sevkiyat operasyonu",
+        "summary": "Rota, gümrük ve teslim.",
+        "works": [
+          {
+            "slug": "teslim-gecikmesi-tahmini",
+            "title": "Teslim gecikmesi tahmini",
+            "kind": "ornek",
+            "summary": "Gecikme kargo çıktıktan sonra söyleniyor; müşteri boşuna bekliyor.",
+            "detail": "Yaklaşım: Rota, hava, gümrük ve geçmiş performanstan sevkiyat risk skoru. Veri: TMS sevkiyat kaydı, GPS, gümrük durumu ve hava verisi. MVP: Bir koridorda 30 günlük skor; yüksek riskli sevkiyat listesi. KPI: Gecikmeyi 24 saat önce yakalama ve boş kuyruk oranı. Guardrail: Müşteriye otomatik taahhüt gönderilmez; operasyon onayı. Risk: Gümrük verisi gecikmeli; SLA'lar müşteriye göre değişiyor. Stack: Python, LightGBM, Power BI",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "depo",
+        "name": "Depo ve müşteri",
+        "summary": "Stok, kuyruk ve bildirim.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir koridorda 30 günlük skor; yüksek riskli sevkiyat listesi.",
+            "detail": "KPI: Gecikmeyi 24 saat önce yakalama ve boş kuyruk oranı. Guardrail: Müşteriye otomatik taahhüt gönderilmez; operasyon onayı. Risk: Gümrük verisi gecikmeli; SLA'lar müşteriye göre değişiyor.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "its",
     "name": "Otoyol ve akıllı ulaşım",
     "group": "Altyapı",
-    "pattern": "anomaly",
     "line": "Şerit arızasını trafik sıkışmadan yakala.",
-    "project": {
-      "title": "Şerit arıza erken uyarı",
-      "problem": "Okuyucu ve bariyer arızası ancak trafik sıkışınca fark ediliyor.",
-      "approach": "İşlem süresi, okuma oranı ve hata kodlarından anomali; saha ekibine iş listesi.",
-      "data": "HGS/OGS işlemleri, ekipman logu ve arıza kayıtları.",
-      "mvp": "Tek istasyonda 14 gün; günlük anomali listesi.",
-      "kpi": "Arıza öncesi uyarı ve ortalama müdahale süresi.",
-      "guardrail": "Şerit otomatik kapatılmaz; vardiya sorumlusu karar verir.",
-      "risk": "Yanlış alarm ve bakım kapasitesi.",
-      "stack": "Python, pandas, scikit-learn, n8n",
-      "impact": 5,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "ucret-toplama",
+        "name": "Ücret toplama sahası",
+        "summary": "Kiosk, bariyer ve serbest geçiş.",
+        "works": [
+          {
+            "slug": "hgs-ogs-saha",
+            "title": "HGS/OGS ücret toplama sahası",
+            "kind": "saha",
+            "summary": "Kiosk, bariyerli geçiş ve serbest geçiş sahaları.",
+            "detail": "Saha donanımı/yazılımı, test-kabul ve arıza.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "otopark-park",
+            "title": "HGS entegrasyonlu otopark ve park",
+            "kind": "saha",
+            "summary": "Bariyer, giriş-çıkış ve ücretlendirme.",
+            "detail": "HGS/OGS geçiş kaydıyla entegre saha kabulü.",
+            "evidence": "CV · 2018–2024"
+          }
+        ]
+      },
+      {
+        "slug": "test-kabul",
+        "name": "Test ve kabul",
+        "summary": "Saha testi, kabul ve devreye alma.",
+        "works": [
+          {
+            "slug": "fat-sat-kabul",
+            "title": "FAT/SAT ve saha kabulü",
+            "kind": "saha",
+            "summary": "Test senaryosu, kabul kriteri ve saha testi.",
+            "detail": "Kabul kaydı, arıza ve geri dönüş planı.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "akm-fkm-banka",
+            "title": "AKM/FKM ve banka entegrasyonu",
+            "kind": "saha",
+            "summary": "Veri merkezi ve banka yazılımı entegrasyonu.",
+            "detail": "ADO kapsamında kabul ve devreye alma.",
+            "evidence": "CV · 2024"
+          }
+        ]
+      },
+      {
+        "slug": "izleme",
+        "name": "İzleme ve arıza",
+        "summary": "Uzaktan izleme, log ve erken uyarı.",
+        "works": [
+          {
+            "slug": "uzaktan-izleme",
+            "title": "Uzaktan izleme ve log takibi",
+            "kind": "saha",
+            "summary": "Saha ekipmanı ve ücret toplama akışının izlenmesi.",
+            "detail": "Arıza kaydı, log ve saha ekibi koordinasyonu.",
+            "evidence": "CV · 2018–2024"
+          },
+          {
+            "slug": "serit-ariza-erken-uyari",
+            "title": "Şerit arıza erken uyarı",
+            "kind": "ornek",
+            "summary": "Okuyucu ve bariyer arızası ancak trafik sıkışınca fark ediliyor.",
+            "detail": "Yaklaşım: İşlem süresi, okuma oranı ve hata kodlarından anomali; saha ekibine iş listesi. Veri: HGS/OGS işlemleri, ekipman logu ve arıza kayıtları. MVP: Tek istasyonda 14 gün; günlük anomali listesi. KPI: Arıza öncesi uyarı ve ortalama müdahale süresi. Guardrail: Şerit otomatik kapatılmaz; vardiya sorumlusu karar verir. Risk: Yanlış alarm ve bakım kapasitesi. Stack: Python, pandas, scikit-learn, n8n",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "insaat",
     "name": "İnşaat ve altyapı",
     "group": "Sanayi",
-    "pattern": "forecast",
     "line": "Gecikmeyi hakedişten önce gör.",
-    "project": {
-      "title": "İş programı sapma riski",
-      "problem": "Gecikme hakedişte görünüyor; erken uyarı yok.",
-      "approach": "İlerleme, hava, tedarik ve izin verisinden haftalık risk skoru.",
-      "data": "Primavera/MS Project planı, saha ilerleme, satın alma ve izin kayıtları.",
-      "mvp": "Bir blokta sekiz haftalık risk tablosu.",
-      "kpi": "Kritik yol sapmasını iki hafta önce yakalama.",
-      "guardrail": "Sözleşme cezası veya süre uzatımı otomatik hesaplanmaz.",
-      "risk": "İlerleme verisi öznel; tedarik gecikmeleri kayıt dışı.",
-      "stack": "Python, pandas, Power BI",
-      "impact": 4,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "saha",
+        "name": "Saha ve teknik ofis",
+        "summary": "İnşaat, IT ve zayıf akım koordinasyonu.",
+        "works": [
+          {
+            "slug": "avm-insaat-it",
+            "title": "AVM inşaatı IT ve zayıf akım",
+            "kind": "saha",
+            "summary": "AVM inşaatı sürerken IT ve zayıf akım altyapısı.",
+            "detail": "Ağ, sunucu, CCTV, IP santral, yangın ve HVAC otomasyonu.",
+            "evidence": "CV · 2012–2015"
+          },
+          {
+            "slug": "iki-takvim",
+            "title": "İnşaat ve IT takvimini birlikte yönetmek",
+            "kind": "saha",
+            "summary": "İnşaat takvimi ile IT takvimini aynı planda yürütme.",
+            "detail": "Kablo, keşif ve taşeron koordinasyonu.",
+            "evidence": "CV · 2012–2015"
+          }
+        ]
+      },
+      {
+        "slug": "test-kabul",
+        "name": "Kurulum ve kabul",
+        "summary": "Kurulum, devreye alma ve kabul.",
+        "works": [
+          {
+            "slug": "kurulum-devree",
+            "title": "Kurulum ve devreye alma",
+            "kind": "saha",
+            "summary": "Saha kurulumu, test ve devreye alma.",
+            "detail": "Kabul ve işletme eğitimi.",
+            "evidence": "CV · 2012–2015"
+          },
+          {
+            "slug": "is-programi-sapma-riski",
+            "title": "İş programı sapma riski",
+            "kind": "ornek",
+            "summary": "Gecikme hakedişte görünüyor; erken uyarı yok.",
+            "detail": "Yaklaşım: İlerleme, hava, tedarik ve izin verisinden haftalık risk skoru. Veri: Primavera/MS Project planı, saha ilerleme, satın alma ve izin kayıtları. MVP: Bir blokta sekiz haftalık risk tablosu. KPI: Kritik yol sapmasını iki hafta önce yakalama. Guardrail: Sözleşme cezası veya süre uzatımı otomatik hesaplanmaz. Risk: İlerleme verisi öznel; tedarik gecikmeleri kayıt dışı. Stack: Python, pandas, Power BI",
+            "evidence": "Örnek / pilot"
+          },
+          {
+            "slug": "cx-kit",
+            "title": "cx-kit",
+            "kind": "uygulama",
+            "summary": "ITP üretimi, MOP/SOP denetimi ve kabul kanıt sicili.",
+            "detail": "Depo; 7 birim testi.",
+            "evidence": "Depo",
+            "link": "https://github.com/huseyin-karaoglu/cx-kit"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "saglik",
     "name": "Sağlık",
     "group": "Hizmet",
-    "pattern": "triage",
     "line": "Kritik tetkiki kuyruğun önüne al.",
-    "project": {
-      "title": "Radyoloji önceliklendirme",
-      "problem": "Tetkikler sırayla okunuyor; kritik bulgu kuyrukta bekliyor.",
-      "approach": "İstek formu ve görüntü meta verisinden triage skoru; hekim onayı zorunlu.",
-      "data": "RIS/PACS meta, istek formu ve ön rapor; hasta kimliği maskelenir.",
-      "mvp": "Retrospektif 500 tetkikte sıralama; hekim onayıyla karşılaştırma.",
-      "kpi": "Kritik bulgu okunma süresi ve yanlış öncelik oranı.",
-      "guardrail": "Tanı konmaz; yalnız sıralama önerilir. Hekim onayı olmadan akış değişmez.",
-      "risk": "Regülasyon, etiketli veri azlığı ve sorumluluk.",
-      "stack": "Python, MONAI, FastAPI, HL7/FHIR",
-      "impact": 5,
-      "effort": 5
-    }
+    "departments": [
+      {
+        "slug": "radyoloji",
+        "name": "Radyoloji",
+        "summary": "Tetkik, öncelik ve hekim onayı.",
+        "works": [
+          {
+            "slug": "radyoloji-onceliklendirme",
+            "title": "Radyoloji önceliklendirme",
+            "kind": "ornek",
+            "summary": "Tetkikler sırayla okunuyor; kritik bulgu kuyrukta bekliyor.",
+            "detail": "Yaklaşım: İstek formu ve görüntü meta verisinden triage skoru; hekim onayı zorunlu. Veri: RIS/PACS meta, istek formu ve ön rapor; hasta kimliği maskelenir. MVP: Retrospektif 500 tetkikte sıralama; hekim onayıyla karşılaştırma. KPI: Kritik bulgu okunma süresi ve yanlış öncelik oranı. Guardrail: Tanı konmaz; yalnız sıralama önerilir. Hekim onayı olmadan akış değişmez. Risk: Regülasyon, etiketli veri azlığı ve sorumluluk. Stack: Python, MONAI, FastAPI, HL7/FHIR",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "operasyon",
+        "name": "Klinik operasyon",
+        "summary": "Kritik bulgu ve akış.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Retrospektif 500 tetkikte sıralama; hekim onayıyla karşılaştırma.",
+            "detail": "KPI: Kritik bulgu okunma süresi ve yanlış öncelik oranı. Guardrail: Tanı konmaz; yalnız sıralama önerilir. Hekim onayı olmadan akış değişmez. Risk: Regülasyon, etiketli veri azlığı ve sorumluluk.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "finans",
     "name": "Finans ve sigorta",
     "group": "Hizmet",
-    "pattern": "risk",
     "line": "Temerrüdü ödeme geçmişinden önce gör.",
-    "project": {
-      "title": "KOBİ kredi erken uyarı",
-      "problem": "Temerrüt ödeme geçmişinde geç görünüyor; portföy riski büyüyor.",
-      "approach": "Nakit akışı, sektör ve ödeme davranışıyla erken uyarı skoru; açıklanabilir.",
-      "data": "Hesap hareketleri, kredi kaydı, sektör ve makro göstergeler.",
-      "mvp": "Bir portföyde altı ay backtest; riskli 50 müşteri listesi.",
-      "kpi": "NPL'yi üç ay önce yakalama ve yanlış pozitif oranı.",
-      "guardrail": "Kredi kararı otomatik verilmez; insan incelemesi ve gerekçe.",
-      "risk": "KVKK, model ayrımcılığı ve açıklanabilirlik.",
-      "stack": "Python, XGBoost, SHAP, SQL",
-      "impact": 5,
-      "effort": 4
-    }
+    "departments": [
+      {
+        "slug": "kobi",
+        "name": "KOBİ portföy",
+        "summary": "Nakit akışı ve erken uyarı.",
+        "works": [
+          {
+            "slug": "kobi-kredi-erken-uyari",
+            "title": "KOBİ kredi erken uyarı",
+            "kind": "ornek",
+            "summary": "Temerrüt ödeme geçmişinde geç görünüyor; portföy riski büyüyor.",
+            "detail": "Yaklaşım: Nakit akışı, sektör ve ödeme davranışıyla erken uyarı skoru; açıklanabilir. Veri: Hesap hareketleri, kredi kaydı, sektör ve makro göstergeler. MVP: Bir portföyde altı ay backtest; riskli 50 müşteri listesi. KPI: NPL'yi üç ay önce yakalama ve yanlış pozitif oranı. Guardrail: Kredi kararı otomatik verilmez; insan incelemesi ve gerekçe. Risk: KVKK, model ayrımcılığı ve açıklanabilirlik. Stack: Python, XGBoost, SHAP, SQL",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "risk",
+        "name": "Risk ve uyum",
+        "summary": "Açıklanabilirlik ve insan incelemesi.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir portföyde altı ay backtest; riskli 50 müşteri listesi.",
+            "detail": "KPI: NPL'yi üç ay önce yakalama ve yanlış pozitif oranı. Guardrail: Kredi kararı otomatik verilmez; insan incelemesi ve gerekçe. Risk: KVKK, model ayrımcılığı ve açıklanabilirlik.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "perakende",
     "name": "Perakende ve AVM",
     "group": "Hizmet",
-    "pattern": "vision",
     "line": "Raf boşluğunu müşteri şikayetinden önce gör.",
-    "project": {
-      "title": "Raf boşluğu tespiti",
-      "problem": "Raf boşluğu müşteri şikayetiyle fark ediliyor; satış kaybı görünmüyor.",
-      "approach": "Raf kamerasından boşluk ve yanlış ürün tespiti; mağaza ekibine görev.",
-      "data": "Raf kamerası, planogram ve SKU listesi.",
-      "mvp": "Bir mağazada 10 raf; günde iki tur.",
-      "kpi": "Raf doluluk oranı ve tespit süresi.",
-      "guardrail": "Otomatik sipariş açılmaz; mağaza müdürü onayı.",
-      "risk": "Kamera açısı, ışık ve müşteri mahremiyeti.",
-      "stack": "Python, YOLO, OpenCV, edge cihaz",
-      "impact": 4,
-      "effort": 4
-    }
+    "departments": [
+      {
+        "slug": "magaza",
+        "name": "Mağaza ve AVM",
+        "summary": "AVM IT, zayıf akım ve işletme.",
+        "works": [
+          {
+            "slug": "avm-it",
+            "title": "Midtown AVM IT ve zayıf akım",
+            "kind": "saha",
+            "summary": "AVM IT ve zayıf akım altyapısı.",
+            "detail": "Ağ, sunucu, CCTV, IP santral, yangın ve HVAC.",
+            "evidence": "CV · 2012–2015"
+          },
+          {
+            "slug": "erp-gecis",
+            "title": "ERP geçişi ve kullanıcı eğitimi",
+            "kind": "saha",
+            "summary": "ERP donanımı, veri aktarımı ve kullanıcı eğitimi.",
+            "detail": "İşletme desteği ve devir.",
+            "evidence": "CV · 2012–2015"
+          }
+        ]
+      },
+      {
+        "slug": "deneyim",
+        "name": "Müşteri deneyimi",
+        "summary": "Raf, stok ve mağaza görünürlüğü.",
+        "works": [
+          {
+            "slug": "raf-boslugu-tespiti",
+            "title": "Raf boşluğu tespiti",
+            "kind": "ornek",
+            "summary": "Raf boşluğu müşteri şikayetiyle fark ediliyor; satış kaybı görünmüyor.",
+            "detail": "Yaklaşım: Raf kamerasından boşluk ve yanlış ürün tespiti; mağaza ekibine görev. Veri: Raf kamerası, planogram ve SKU listesi. MVP: Bir mağazada 10 raf; günde iki tur. KPI: Raf doluluk oranı ve tespit süresi. Guardrail: Otomatik sipariş açılmaz; mağaza müdürü onayı. Risk: Kamera açısı, ışık ve müşteri mahremiyeti. Stack: Python, YOLO, OpenCV, edge cihaz",
+            "evidence": "Örnek / pilot"
+          },
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir mağazada 10 raf; günde iki tur.",
+            "detail": "KPI: Raf doluluk oranı ve tespit süresi. Guardrail: Otomatik sipariş açılmaz; mağaza müdürü onayı. Risk: Kamera açısı, ışık ve müşteri mahremiyeti.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "turizm",
     "name": "Turizm ve konaklama",
     "group": "Hizmet",
-    "pattern": "forecast",
     "line": "Fiyatı talep dalgalanmasına göre ayarla.",
-    "project": {
-      "title": "Talep ve fiyat tahmini",
-      "problem": "Fiyat elle belirleniyor; talep dalgalanması kaçırılıyor.",
-      "approach": "Rezervasyon, uçuş, etkinlik ve hava verisiyle günlük talep ve fiyat önerisi.",
-      "data": "PMS rezervasyon, kanal yöneticisi, uçuş ve etkinlik takvimi.",
-      "mvp": "Bir otelde 60 günlük backtest; günlük fiyat önerisi.",
-      "kpi": "RevPAR, doluluk ve öneri dönüşümü.",
-      "guardrail": "Fiyat otomatik yayımlanmaz; gelir yöneticisi onayı.",
-      "risk": "Rakip fiyat verisi ve sezonluk kırılmalar.",
-      "stack": "Python, Prophet, LightGBM, Metabase",
-      "impact": 4,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "gelir",
+        "name": "Gelir yönetimi",
+        "summary": "Talep, fiyat ve RevPAR.",
+        "works": [
+          {
+            "slug": "talep-ve-fiyat-tahmini",
+            "title": "Talep ve fiyat tahmini",
+            "kind": "ornek",
+            "summary": "Fiyat elle belirleniyor; talep dalgalanması kaçırılıyor.",
+            "detail": "Yaklaşım: Rezervasyon, uçuş, etkinlik ve hava verisiyle günlük talep ve fiyat önerisi. Veri: PMS rezervasyon, kanal yöneticisi, uçuş ve etkinlik takvimi. MVP: Bir otelde 60 günlük backtest; günlük fiyat önerisi. KPI: RevPAR, doluluk ve öneri dönüşümü. Guardrail: Fiyat otomatik yayımlanmaz; gelir yöneticisi onayı. Risk: Rakip fiyat verisi ve sezonluk kırılmalar. Stack: Python, Prophet, LightGBM, Metabase",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "operasyon",
+        "name": "Rezervasyon ve operasyon",
+        "summary": "PMS, kanal ve onay.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir otelde 60 günlük backtest; günlük fiyat önerisi.",
+            "detail": "KPI: RevPAR, doluluk ve öneri dönüşümü. Guardrail: Fiyat otomatik yayımlanmaz; gelir yöneticisi onayı. Risk: Rakip fiyat verisi ve sezonluk kırılmalar.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "telekom",
     "name": "Telekomünikasyon",
     "group": "Altyapı",
-    "pattern": "anomaly",
     "line": "Baz istasyonu arızasını abone aramadan yakala.",
-    "project": {
-      "title": "Şebeke arıza tahmini",
-      "problem": "Baz istasyonu arızası abone şikayetiyle geliyor.",
-      "approach": "Alarm, güç, sıcaklık ve trafik verisinden hücre risk skoru.",
-      "data": "OSS alarmları, enerji kayıtları, trafik ve saha verisi.",
-      "mvp": "Bir bölgede 30 gün; günlük riskli hücre listesi.",
-      "kpi": "MTTR ve tekrarlayan arıza oranı.",
-      "guardrail": "Şebeke yapılandırması otomatik değişmez.",
-      "risk": "Alarm seli ve topoloji verisinin eksikliği.",
-      "stack": "Python, Kafka, scikit-learn, Grafana",
-      "impact": 4,
-      "effort": 4
-    }
+    "departments": [
+      {
+        "slug": "sebeke",
+        "name": "Şebeke ve saha",
+        "summary": "Ağ, güvenlik ve saha altyapısı.",
+        "works": [
+          {
+            "slug": "ag-saha-altyapisi",
+            "title": "Ağ ve saha altyapısı",
+            "kind": "saha",
+            "summary": "Ağ, güvenlik ve saha altyapısı kurulumu.",
+            "detail": "Kurulum, izleme ve arıza.",
+            "evidence": "CV · 2016–2018"
+          },
+          {
+            "slug": "kritik-tesis-agi",
+            "title": "Kritik tesis ağı",
+            "kind": "saha",
+            "summary": "Kritik tesislerde ağ ve güvenlik altyapısı.",
+            "detail": "Yedeklilik ve işletme.",
+            "evidence": "CV · 2016–2018"
+          },
+          {
+            "slug": "ot-segcheck",
+            "title": "ot-segcheck",
+            "kind": "uygulama",
+            "summary": "OT/IT segmentasyon denetimi; üç durumlu rapor.",
+            "detail": "Depo; 6 birim testi.",
+            "evidence": "Depo",
+            "link": "https://github.com/huseyin-karaoglu/ot-segcheck"
+          }
+        ]
+      },
+      {
+        "slug": "operasyon",
+        "name": "Operasyon ve izleme",
+        "summary": "İzleme, arıza ve saha koordinasyonu.",
+        "works": [
+          {
+            "slug": "izleme-ariza",
+            "title": "İzleme ve arıza yönetimi",
+            "kind": "saha",
+            "summary": "Saha ekipmanı ve ağın izlenmesi.",
+            "detail": "Arıza kaydı ve saha koordinasyonu.",
+            "evidence": "CV · 2016–2018"
+          },
+          {
+            "slug": "sebeke-ariza-tahmini",
+            "title": "Şebeke arıza tahmini",
+            "kind": "ornek",
+            "summary": "Baz istasyonu arızası abone şikayetiyle geliyor.",
+            "detail": "Yaklaşım: Alarm, güç, sıcaklık ve trafik verisinden hücre risk skoru. Veri: OSS alarmları, enerji kayıtları, trafik ve saha verisi. MVP: Bir bölgede 30 gün; günlük riskli hücre listesi. KPI: MTTR ve tekrarlayan arıza oranı. Guardrail: Şebeke yapılandırması otomatik değişmez. Risk: Alarm seli ve topoloji verisinin eksikliği. Stack: Python, Kafka, scikit-learn, Grafana",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "kamu",
     "name": "Kamu ve belediye",
     "group": "Kamu",
-    "pattern": "rag",
     "line": "Eksik evrakı başvuru sahibi gitmeden söyle.",
-    "project": {
-      "title": "İmar/ruhsat ön değerlendirme",
-      "problem": "Evrak eksikliği haftalar sonra anlaşılıyor; başvuru sahibi tekrar geliyor.",
-      "approach": "Dilekçe ve eklerinden eksik veya çelişki çıkaran RAG; memur onayı.",
-      "data": "Mevzuat metni, başvuru formu ve ekler; kişisel veri maskelenir.",
-      "mvp": "Tek ruhsat türünde 100 başvuru; eksik evrak listesi.",
-      "kpi": "İlk inceleme süresi ve eksik evrak turu.",
-      "guardrail": "Karar önerilmez; memur incelemesi zorunlu.",
-      "risk": "Mevzuat değişimi ve kişisel veri.",
-      "stack": "Python, embeddings, pgvector, FastAPI",
-      "impact": 4,
-      "effort": 4
-    }
+    "departments": [
+      {
+        "slug": "ruhsat",
+        "name": "Ruhsat ve imar",
+        "summary": "Evrak, mevzuat ve ön değerlendirme.",
+        "works": [
+          {
+            "slug": "imar-ruhsat-on-degerlendirme",
+            "title": "İmar/ruhsat ön değerlendirme",
+            "kind": "ornek",
+            "summary": "Evrak eksikliği haftalar sonra anlaşılıyor; başvuru sahibi tekrar geliyor.",
+            "detail": "Yaklaşım: Dilekçe ve eklerinden eksik veya çelişki çıkaran RAG; memur onayı. Veri: Mevzuat metni, başvuru formu ve ekler; kişisel veri maskelenir. MVP: Tek ruhsat türünde 100 başvuru; eksik evrak listesi. KPI: İlk inceleme süresi ve eksik evrak turu. Guardrail: Karar önerilmez; memur incelemesi zorunlu. Risk: Mevzuat değişimi ve kişisel veri. Stack: Python, embeddings, pgvector, FastAPI",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "hizmet",
+        "name": "Vatandaş hizmetleri",
+        "summary": "Başvuru, eksik evrak ve memur onayı.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Tek ruhsat türünde 100 başvuru; eksik evrak listesi.",
+            "detail": "KPI: İlk inceleme süresi ve eksik evrak turu. Guardrail: Karar önerilmez; memur incelemesi zorunlu. Risk: Mevzuat değişimi ve kişisel veri.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "egitim",
     "name": "Eğitim",
     "group": "Hizmet",
-    "pattern": "recommendation",
     "line": "Öğrencinin takıldığı yeri soru logundan bul.",
-    "project": {
-      "title": "Öğrenme boşluğu koçu",
-      "problem": "Aynı konu tekrar anlatılıyor; öğrencinin nerede takıldığı bilinmiyor.",
-      "approach": "Soru loglarından bilgi boşluğu çıkarıp 10 dakikalık çalışma önerisi.",
-      "data": "Quiz ve sınav sonuçları, konu etiketleri, çalışma süresi.",
-      "mvp": "Bir dersin dört konusu; 30 öğrenci pilotu.",
-      "kpi": "Konu mastery ve tekrar oranı.",
-      "guardrail": "Not veya sıralama açıklanmaz; öğretmen onayı.",
-      "risk": "Öğrenci mahremiyeti ve eksik etiket.",
-      "stack": "Python, pandas, IRT, Next.js",
-      "impact": 3,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "olcme",
+        "name": "Ölçme ve değerlendirme",
+        "summary": "Soru logu, mastery ve geri bildirim.",
+        "works": [
+          {
+            "slug": "ogrenme-boslugu-kocu",
+            "title": "Öğrenme boşluğu koçu",
+            "kind": "ornek",
+            "summary": "Aynı konu tekrar anlatılıyor; öğrencinin nerede takıldığı bilinmiyor.",
+            "detail": "Yaklaşım: Soru loglarından bilgi boşluğu çıkarıp 10 dakikalık çalışma önerisi. Veri: Quiz ve sınav sonuçları, konu etiketleri, çalışma süresi. MVP: Bir dersin dört konusu; 30 öğrenci pilotu. KPI: Konu mastery ve tekrar oranı. Guardrail: Not veya sıralama açıklanmaz; öğretmen onayı. Risk: Öğrenci mahremiyeti ve eksik etiket. Stack: Python, pandas, IRT, Next.js",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "icerik",
+        "name": "İçerik ve öğretmen",
+        "summary": "Konu, çalışma planı ve onay.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir dersin dört konusu; 30 öğrenci pilotu.",
+            "detail": "KPI: Konu mastery ve tekrar oranı. Guardrail: Not veya sıralama açıklanmaz; öğretmen onayı. Risk: Öğrenci mahremiyeti ve eksik etiket.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "tarim",
     "name": "Tarım ve gıda",
     "group": "Sanayi",
-    "pattern": "optimization",
     "line": "Sulamayı takvimden değil topraktan yönet.",
-    "project": {
-      "title": "Sulama optimizasyonu",
-      "problem": "Sulama takvimle yapılıyor; su ve enerji boşa gidiyor.",
-      "approach": "Toprak nemi, hava ve bitki evresinden günlük sulama önerisi.",
-      "data": "Toprak nem sensörü, hava istasyonu, parsel ve pompa kaydı.",
-      "mvp": "Bir parselde dört hafta; iki sulama stratejisini karşılaştırma.",
-      "kpi": "Su ve enerji tasarrufu, verim.",
-      "guardrail": "Vana otomatik açılmaz; çiftçi onayı.",
-      "risk": "Sensör bakımı ve kırsal bağlantı.",
-      "stack": "Python, IoT, InfluxDB, Grafana",
-      "impact": 4,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "sulama",
+        "name": "Sulama",
+        "summary": "Toprak nemi, hava ve vana.",
+        "works": [
+          {
+            "slug": "sulama-optimizasyonu",
+            "title": "Sulama optimizasyonu",
+            "kind": "ornek",
+            "summary": "Sulama takvimle yapılıyor; su ve enerji boşa gidiyor.",
+            "detail": "Yaklaşım: Toprak nemi, hava ve bitki evresinden günlük sulama önerisi. Veri: Toprak nem sensörü, hava istasyonu, parsel ve pompa kaydı. MVP: Bir parselde dört hafta; iki sulama stratejisini karşılaştırma. KPI: Su ve enerji tasarrufu, verim. Guardrail: Vana otomatik açılmaz; çiftçi onayı. Risk: Sensör bakımı ve kırsal bağlantı. Stack: Python, IoT, InfluxDB, Grafana",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "saha",
+        "name": "Saha ve verim",
+        "summary": "Sensör, pompa ve ölçüm.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Bir parselde dört hafta; iki sulama stratejisini karşılaştırma.",
+            "detail": "KPI: Su ve enerji tasarrufu, verim. Guardrail: Vana otomatik açılmaz; çiftçi onayı. Risk: Sensör bakımı ve kırsal bağlantı.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "savunma",
     "name": "Savunma ve havacılık",
     "group": "Sanayi",
-    "pattern": "anomaly",
     "line": "Bakımı saatten önce bileşenin durumuna göre planla.",
-    "project": {
-      "title": "Bakım öngörüsü",
-      "problem": "Bakım saat bazlı yapılıyor; arıza sürpriz oluyor.",
-      "approach": "Sensör ve bakım kaydından bileşen risk skoru; insan onayı.",
-      "data": "HUMS sensörleri, bakım kaydı ve uçuş saati.",
-      "mvp": "Tek bileşende 12 ay backtest.",
-      "kpi": "AOG ve plansız bakım oranı.",
-      "guardrail": "Uçuş kararı veya parça değişimi otomatik değil.",
-      "risk": "İhracat kontrolü, sertifikasyon ve veri gizliliği.",
-      "stack": "Python, anomaly detection, edge",
-      "impact": 5,
-      "effort": 5
-    }
+    "departments": [
+      {
+        "slug": "bakim",
+        "name": "Bakım",
+        "summary": "HUMS, bileşen ve iş emri.",
+        "works": [
+          {
+            "slug": "bakim-ongorusu",
+            "title": "Bakım öngörüsü",
+            "kind": "ornek",
+            "summary": "Bakım saat bazlı yapılıyor; arıza sürpriz oluyor.",
+            "detail": "Yaklaşım: Sensör ve bakım kaydından bileşen risk skoru; insan onayı. Veri: HUMS sensörleri, bakım kaydı ve uçuş saati. MVP: Tek bileşende 12 ay backtest. KPI: AOG ve plansız bakım oranı. Guardrail: Uçuş kararı veya parça değişimi otomatik değil. Risk: İhracat kontrolü, sertifikasyon ve veri gizliliği. Stack: Python, anomaly detection, edge",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "operasyon",
+        "name": "Operasyon ve test",
+        "summary": "Risk, sertifikasyon ve onay.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: Tek bileşende 12 ay backtest.",
+            "detail": "KPI: AOG ve plansız bakım oranı. Guardrail: Uçuş kararı veya parça değişimi otomatik değil. Risk: İhracat kontrolü, sertifikasyon ve veri gizliliği.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "profesyonel",
     "name": "Profesyonel hizmetler",
     "group": "Hizmet",
-    "pattern": "rag",
     "line": "Sözleşmedeki riskli maddeyi imzadan önce bul.",
-    "project": {
-      "title": "Sözleşme risk tarayıcı",
-      "problem": "Sözleşme maddeleri elle taranıyor; risk geç görülüyor.",
-      "approach": "Sözleşme ve eklerini RAG ile tarayıp riskli madde ve eksik ek listesi.",
-      "data": "Sözleşme, ekler ve şirket playbook'u; müşteri adı maskelenir.",
-      "mvp": "20 sözleşmede 10 risk kategorisi.",
-      "kpi": "İnceleme süresi ve kaçan madde oranı.",
-      "guardrail": "Hukuki görüş değil; avukat onayı.",
-      "risk": "Gizlilik ve mevzuat farkı.",
-      "stack": "Python, LLM API, pgvector, Next.js",
-      "impact": 4,
-      "effort": 3
-    }
+    "departments": [
+      {
+        "slug": "sozlesme",
+        "name": "Sözleşme",
+        "summary": "Madde, ek ve playbook.",
+        "works": [
+          {
+            "slug": "sozlesme-risk-tarayici",
+            "title": "Sözleşme risk tarayıcı",
+            "kind": "ornek",
+            "summary": "Sözleşme maddeleri elle taranıyor; risk geç görülüyor.",
+            "detail": "Yaklaşım: Sözleşme ve eklerini RAG ile tarayıp riskli madde ve eksik ek listesi. Veri: Sözleşme, ekler ve şirket playbook'u; müşteri adı maskelenir. MVP: 20 sözleşmede 10 risk kategorisi. KPI: İnceleme süresi ve kaçan madde oranı. Guardrail: Hukuki görüş değil; avukat onayı. Risk: Gizlilik ve mevzuat farkı. Stack: Python, LLM API, pgvector, Next.js",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      },
+      {
+        "slug": "uyum",
+        "name": "Uyum ve risk",
+        "summary": "Gizlilik, mevzuat ve avukat onayı.",
+        "works": [
+          {
+            "slug": "iki-haftalik-pilot",
+            "title": "2 haftalık pilot",
+            "kind": "ornek",
+            "summary": "Pilot kapsamı: 20 sözleşmede 10 risk kategorisi.",
+            "detail": "KPI: İnceleme süresi ve kaçan madde oranı. Guardrail: Hukuki görüş değil; avukat onayı. Risk: Gizlilik ve mevzuat farkı.",
+            "evidence": "Örnek / pilot"
+          }
+        ]
+      }
+    ]
   }
 ]

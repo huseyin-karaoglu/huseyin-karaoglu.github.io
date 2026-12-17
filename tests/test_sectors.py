@@ -5,8 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SECTORS = ROOT / "data" / "sectors.json"
-PATTERNS = {"anomaly", "forecast", "vision", "rag", "optimization", "triage", "risk", "recommendation"}
-FIELDS = ("title", "problem", "approach", "data", "mvp", "kpi", "guardrail", "risk", "stack")
+KINDS = {"saha", "uygulama", "ornek"}
 
 
 class TestSectors(unittest.TestCase):
@@ -20,20 +19,37 @@ class TestSectors(unittest.TestCase):
         self.assertEqual(len(slugs), len(set(slugs)))
         self.assertEqual(len([sector for sector in self.data if sector["group"]]), 16)
 
-    def test_project_fields_complete(self):
+    def test_departments_and_works(self):
         for sector in self.data:
-            self.assertIn(sector["pattern"], PATTERNS, sector["slug"])
             for key in ("slug", "name", "group", "line"):
                 self.assertTrue(str(sector[key]).strip(), f"{sector['slug']}: {key}")
-            project = sector["project"]
-            for key in FIELDS:
-                self.assertTrue(str(project[key]).strip(), f"{sector['slug']}: {key}")
-            self.assertIn(project["impact"], range(1, 6), sector["slug"])
-            self.assertIn(project["effort"], range(1, 6), sector["slug"])
+            self.assertGreaterEqual(len(sector["departments"]), 2, sector["slug"])
+            dept_slugs = [department["slug"] for department in sector["departments"]]
+            self.assertEqual(len(dept_slugs), len(set(dept_slugs)), sector["slug"])
+            for department in sector["departments"]:
+                self.assertTrue(department["name"].strip(), sector["slug"])
+                self.assertTrue(department["summary"].strip(), sector["slug"])
+                self.assertGreaterEqual(len(department["works"]), 1, f"{sector['slug']}/{department['slug']}")
+                for work in department["works"]:
+                    self.assertIn(work["kind"], KINDS, sector["slug"])
+                    self.assertTrue(work["title"].strip(), sector["slug"])
+                    self.assertTrue(work["summary"].strip(), sector["slug"])
 
-    def test_no_measured_claim(self):
+    def test_evidence_matches_kind(self):
+        for sector in self.data:
+            for department in sector["departments"]:
+                for work in department["works"]:
+                    if work["kind"] == "saha":
+                        self.assertTrue(work.get("evidence", "").startswith("CV"), f"{sector['slug']}/{work['slug']}: CV kanıtı yok")
+                    if work["kind"] == "uygulama":
+                        self.assertTrue(work.get("link"), f"{sector['slug']}/{work['slug']}: uygulama bağlantısı yok")
+                    if work["kind"] == "ornek":
+                        self.assertIn("Örnek", work.get("evidence", ""), f"{sector['slug']}/{work['slug']}: örnek etiketi yok")
+
+    def test_no_measured_claim_or_old_flow(self):
         raw = SECTORS.read_text(encoding="utf-8")
-        self.assertNotIn("%100 uptime", raw)
+        for needle in ("%100 uptime", "3 fırsat", "brief", "Üç fırsatı tara", "Şirket büyüklüğü"):
+            self.assertNotIn(needle, raw)
         self.assertNotRegex(raw, r"başarıyla tamamlandı|kanıtlandı")
 
     def test_index_has_sector_menu(self):
@@ -51,13 +67,16 @@ class TestSectors(unittest.TestCase):
         html = (ROOT / "sektorler.html").read_text(encoding="utf-8")
         for needle in (
             'id="sector-rail"',
+            'id="department-tabs"',
+            'id="department-select"',
             'id="agent-output"',
             'id="sector-list"',
             "assets/sektorler.js",
             "data/sectors.json",
         ):
             self.assertIn(needle, html)
-
+        for old in ('id="scan"', 'id="company-size"', 'id="data-maturity"'):
+            self.assertNotIn(old, html)
 
     def test_index_has_project_registry(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -76,7 +95,6 @@ class TestSectors(unittest.TestCase):
             "HGS entegrasyonlu otopark ve park sistemleri",
         ):
             self.assertIn(name, html)
-
 
     def test_project_files(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
