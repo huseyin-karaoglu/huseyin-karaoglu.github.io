@@ -42,7 +42,7 @@ python3 -m http.server 8099 --directory /home/hk/github-profile/site
 1. `scrollWidth === innerWidth` — 320 / 390 / 768 / 1024 / 1440 / 1920
 2. Hero yüksekliği ≤ 900px (1440), ≤ 800px (1024); h1 2–4 satır
 3. `curl -sS -o /dev/null -w '%{http_code}'` → `200`
-4. Altı vaka satırı, 004 kanıt tablosu ve iki depo bağlantısı canlı HTML'de var
+4. Yedi vaka satırı + proje sicili tablosu, 004 kanıt tablosu ve iki depo bağlantısı canlı HTML'de var
 5. Sektör menüsü 16 link; `sektorler.html` 16 satır, 3 fırsat ve brief üretiyor
 6. `npm test` ve `CHROME_PATH=… npm run test:ui` geçiyor
 7. OG görseli 1200×630, metin taşması yok; `404.html` 404 döndürür

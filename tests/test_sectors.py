@@ -59,5 +59,22 @@ class TestSectors(unittest.TestCase):
             self.assertIn(needle, html)
 
 
+    def test_index_has_project_registry(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('class="row"'), 7)
+        self.assertIn('class="registry"', html)
+        for name in (
+            "KMO — Kuzey Marmara Otoyolu",
+            "ICA — Yavuz Sultan Selim Köprüsü",
+            "COK — 1915 Çanakkale Köprüsü",
+            "GOI — İstanbul–İzmir Otoyolu",
+            "ANO — Ankara–Niğde Otoyolu",
+            "İGA — İstanbul Havalimanı",
+            "Avrasya Tüneli",
+            "HGS entegrasyonlu otopark ve park sistemleri",
+        ):
+            self.assertIn(name, html)
+
+
 if __name__ == "__main__":
     unittest.main()
