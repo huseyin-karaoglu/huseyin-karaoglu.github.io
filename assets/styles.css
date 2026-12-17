@@ -183,6 +183,17 @@ table.data td:last-child { color: var(--muted); }
 .registry__table td:nth-child(2) { font-weight: 500; }
 @media (max-width: 760px) { .registry__head { grid-template-columns: 1fr; gap: .5rem; } }
 
+.project-index { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0 0 2rem; border-bottom: 1px solid var(--line); }
+.project-index a { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-decoration: none; }
+.project-index a:hover { color: var(--black); text-decoration: underline; }
+.project { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 2rem; padding: 2.2rem 0; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+.project__head h3 { margin: .3rem 0 .5rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.project__facts { margin: 0; font-family: var(--mono); font-size: .72rem; line-height: 1.55; color: var(--muted); }
+.project__body p { margin: 0 0 .7rem; max-width: 76ch; }
+.project__body b { font-weight: 500; color: var(--black); }
+.project__src { margin-top: 1rem !important; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+@media (max-width: 760px) { .project { grid-template-columns: 1fr; gap: .4rem; } }
+
 /* --------------------------------------------------------------- lab */
 .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
 .lab article { border-top: 1px solid var(--line); padding: 1.4rem 0 1.6rem; }
