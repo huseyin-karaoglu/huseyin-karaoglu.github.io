@@ -28,7 +28,7 @@
   <header class="bar">
     <div class="wrap bar__in">
       <a class="mark" href="index.html">Hüseyin <span>Karaoğlu</span></a>
-      <nav class="nav" aria-label="Bölümler">
+      <nav class="nav" id="site-nav" aria-label="Bölümler">
         <a href="index.html#isler">001 / İşler</a>
         <a href="index.html#yontem">002 / Yöntem</a>
         <a href="index.html#deneyim">003 / Yıllar</a>
@@ -39,7 +39,7 @@
         <a href="index.html#iletisim">008 / İletişim</a>
         <div class="nav__item nav__item--menu">
           <button class="nav__toggle" id="sector-toggle" type="button"
-                  aria-expanded="false" aria-controls="sector-menu">Sektörler <span aria-hidden="true">▾</span></button>
+                  aria-expanded="false" aria-controls="sector-menu">009 / Sektörler <span aria-hidden="true">▾</span></button>
           <div class="sector-menu" id="sector-menu" hidden>
             <div class="sector-menu__head"><span class="mono">16 SEKTÖR</span><a href="#sektor-listesi">Tümü →</a></div>
             <ul class="sector-menu__list" id="sector-menu-list"></ul>
@@ -48,6 +48,7 @@
         </div>
         <noscript><a href="#sektor-listesi">Sektörler</a></noscript>
       </nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="true">Kapat</button>
     </div>
   </header>
 
