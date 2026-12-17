@@ -7,7 +7,7 @@ Bu dosya o kimliğin **kodda** karşılığı. Referans: contentarchitecture.dev
 ## Konum (bir cümle)
 > Kritik altyapıyı kurarım. Çalıştığını imzadan önce kanıtlarım.
 
-Aranabilir unvan: **Kritik Altyapı ve Veri Merkezi Yöneticisi**.
+Aranabilir unvan: **Test ve Devreye Alma Yöneticisi**.
 
 ## Palet
 
