@@ -99,6 +99,7 @@
     sector.departments.forEach((department) => {
       const button = el("button", { type: "button", className: "agent__tab", role: "tab" }, department.name);
       button.setAttribute("aria-selected", String(state.department?.slug === department.slug));
+      button.setAttribute("aria-controls", "agent-output");
       button.append(el("span", { className: "agent__tab-count" }, String(department.works.length)));
       button.addEventListener("click", () => selectDepartment(department.slug));
       fragment.append(button);
