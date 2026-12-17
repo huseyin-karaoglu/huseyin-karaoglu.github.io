@@ -59,13 +59,13 @@
             "link": "https://huseyin-karaoglu.github.io/dc-field-kit/"
           },
           {
-            "slug": "mini-lab",
-            "title": "mini-lab",
+            "slug": "gen-tool-lab",
+            "title": "gen-tool-lab",
             "kind": "uygulama",
             "summary": "50 çalışan mini araç; ağ, enerji ve operasyon testleri.",
             "detail": "50/50 öz-test; canlı sayfa.",
             "evidence": "Canlı uygulama",
-            "link": "https://huseyin-karaoglu.github.io/mini-lab/"
+            "link": "https://huseyin-karaoglu.github.io/gen-tool-lab/"
           }
         ]
       },
@@ -353,13 +353,13 @@
             "evidence": "Örnek / pilot"
           },
           {
-            "slug": "cx-kit",
-            "title": "cx-kit",
+            "slug": "dc-commissioning-kit",
+            "title": "dc-commissioning-kit",
             "kind": "uygulama",
             "summary": "ITP üretimi, MOP/SOP denetimi ve kabul kanıt sicili.",
             "detail": "Depo; 7 birim testi.",
             "evidence": "Depo",
-            "link": "https://github.com/huseyin-karaoglu/cx-kit"
+            "link": "https://github.com/huseyin-karaoglu/dc-commissioning-kit"
           }
         ]
       }
@@ -561,13 +561,13 @@
             "evidence": "CV · 2016–2018"
           },
           {
-            "slug": "ot-segcheck",
-            "title": "ot-segcheck",
+            "slug": "ot-seg-check",
+            "title": "ot-seg-check",
             "kind": "uygulama",
             "summary": "OT/IT segmentasyon denetimi; üç durumlu rapor.",
             "detail": "Depo; 6 birim testi.",
             "evidence": "Depo",
-            "link": "https://github.com/huseyin-karaoglu/ot-segcheck"
+            "link": "https://github.com/huseyin-karaoglu/ot-seg-check"
           }
         ]
       },
