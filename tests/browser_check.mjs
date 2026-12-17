@@ -18,6 +18,7 @@ page.on("console", (message) => {
 });
 
 await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+if (!(await page.locator("#hero-net").isVisible())) throw new Error("hero 3D canvas görünmüyor");
 const caseCount = await page.locator(".row").count();
 if (caseCount !== 7) throw new Error(`vaka sayısı 7 değil: ${caseCount}`);
 const projectCount = await page.locator(".project").count();
