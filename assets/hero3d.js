@@ -106,11 +106,14 @@ if (canvas) {
       if (!frame && visible && !document.hidden) frame = requestAnimationFrame(tick);
     };
 
-    const io = new IntersectionObserver((entries) => {
-      visible = entries[0]?.isIntersecting ?? true;
-      if (visible) start();
-    }, { threshold: 0.01 });
-    io.observe(canvas);
+    const io = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          visible = entries[0]?.isIntersecting ?? true;
+          if (visible) start();
+        }, { threshold: 0.01 })
+      : null;
+    if (io) io.observe(canvas);
+    else start();
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) start();
