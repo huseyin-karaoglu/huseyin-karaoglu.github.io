@@ -50,11 +50,13 @@
       return response.json();
     })
     .then((sectors) => {
+      const onSectorPage = location.pathname.endsWith("sektorler.html");
+      const prefix = onSectorPage ? "" : "sektorler.html";
       const fragment = document.createDocumentFragment();
       sectors.forEach((sector) => {
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = `sektorler.html#${sector.slug}`;
+        link.href = `${prefix}#${sector.slug}`;
         link.textContent = sector.name;
         item.append(link);
         fragment.append(item);
