@@ -139,7 +139,8 @@
       const meta = el("p", { className: "work__meta" });
       if (work.evidence) meta.append(el("span", {}, work.evidence));
       if (work.link) {
-        const link = el("a", { href: work.link, rel: "noopener" }, "Bağlantı →");
+        const linkText = work.evidence === "Depo" ? "Depoyu aç →" : "Uygulamayı aç →";
+        const link = el("a", { href: work.link, rel: "noopener" }, linkText);
         meta.append(link);
       }
       if (meta.childElementCount) card.append(meta);
