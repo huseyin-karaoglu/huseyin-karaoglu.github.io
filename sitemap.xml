@@ -2,4 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://huseyin-karaoglu.github.io/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
   <url><loc>https://huseyin-karaoglu.github.io/sektorler.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/dc-energy-kit/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/dc-field-kit/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/dc-field-kit/sim.html</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/gen-tool-lab/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/gen-idea-atlas/</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
 </urlset>
